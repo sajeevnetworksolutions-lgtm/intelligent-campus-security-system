@@ -383,7 +383,9 @@ print(df['attack_cat'].value_counts())
 
 ## 17. Model Training Instructions
 
-To retrain all five models on the benchmark dataset from the command line:
+All 5 pre-trained models, evaluation metrics, and 10 experiment records are **automatically registered on first backend startup** via `ml_models/metadata/verified_seed_manifest.json` (no manual step required).
+
+To optionally retrain all five models from scratch on the benchmark dataset from the command line:
 
 ```bash
 # From project root:

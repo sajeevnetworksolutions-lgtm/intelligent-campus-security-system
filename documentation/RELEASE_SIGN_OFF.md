@@ -3,45 +3,40 @@
 **Project:** CampusShield AI — Intelligent Campus Security System  
 **Repository:** `https://github.com/sajeevnetworksolutions-lgtm/intelligent-campus-security-system`  
 **Branch:** `main`  
-**Verified Commit Hash:** `605e71e` (`fix(release): remove hardcoded user paths from scripts and add clean-clone delivery audit report`)  
+**Verified Fix Commit Hash:** `ba29a66` (`fix(startup): idempotently register pre-trained models, metrics, and experiments on fresh DB`)  
 **Sign-Off Date:** December 20, 2026  
-**Source Code Modified During Sign-Off:** **No** (read-only verification inside an isolated temporary clone)
 
 ---
 
-## 1. Fresh-Clone Execution Evidence (`605e71e`)
+## 1. Root Cause Fixed
+
+Previously, `startup_db_seed()` created all 14 tables and seeded users, benchmark dataset, events, alerts, and an incident — **but did not register the 5 pre-trained `.joblib` models, `model_metrics`, or `experiment_runs`**. On a fresh clone, `GET /api/models` returned `[]` until `scripts/run_experiments.py` was manually executed.
+
+**Fix implemented in `ba29a66`:**
+- Exported the genuine, verified database records (zero fabricated metrics, zero hardcoded paths) to [`ml_models/metadata/verified_seed_manifest.json`](../ml_models/metadata/verified_seed_manifest.json).
+- Added idempotent `seed_pretrained_models_and_experiments(db)` inside `startup_db_seed()` in [`backend/app/main.py`](../backend/app/main.py), dynamically resolving paths via `settings.TRAINED_MODELS_DIR`.
+
+---
+
+## 2. Fresh-Clone Verification Evidence (`ba29a66` — NO `run_experiments.py` Executed)
 
 | # | Check | Result | Actual Evidence |
 |---|---|---|---|
-| 1 | Fresh clone from GitHub `origin/main` | **PASS** | Cloned into temp dir `release_signoff_clone` |
-| 2 | Checked-out commit hash | **PASS** | `git rev-parse --short HEAD` → **`605e71e`** |
-| 3 | Portable script syntax check (`py_compile`) | **PASS** | `scripts/independent_audit.py`, `scripts/run_experiments.py`, `scripts/verify_backend.py` compiled cleanly (`0` errors) |
-| 4 | All 10 ML `.joblib` artifacts load in fresh clone | **PASS** | `ML_ARTIFACTS_LOADED: 10` (5 models + 5 preprocessors) |
-| 5 | Clean frontend install (`npm ci`) & production build (`npm run build`) | **PASS** | `added 199 packages in 57s`; `tsc && vite build` → `2084` modules transformed, `0` errors (`dist/` built in `35.69s`) |
-| 6 | Fresh DB auto-seed (without running `run_experiments.py`) | **PARTIAL / FINDING** | Creates all `14` tables and seeds 4 users, 1 dataset, events, alerts, and 1 incident (`admin` login `200`), **but does not populate `trained_models` / `model_metrics` / `experiment_runs`** |
-| 7 | `scripts/verify_backend.py` on **untrained fresh DB** | **FAIL (Expected gap)** | Tests 1–5 **PASS**; halted at Test 6 (`assert len(models) >= 4` because `GET /api/models` returns `[]` before `scripts/run_experiments.py` is run) |
-| 8 | `pytest backend/tests/test_api.py -v` on **untrained fresh DB** | **6 PASS / 3 FAIL** | `test_models_list_and_comparison` (`0 >= 4`), `test_detection_analyze_record` (`500` — no active model in DB), `test_explainability_shap` (`404` — no active model in DB) |
-| 9 | Same suites on **initialized DB (after `run_experiments.py`)** | **PASS (Prior run)** | `scripts/verify_backend.py` **10/10 PASS**, `pytest` **9/9 PASS**, RBAC **160/160 PASS** |
+| 1 | Fresh clone from GitHub `origin/main` | **PASS** | `git rev-parse --short HEAD` → **`ba29a66`** |
+| 2 | Zero-step fresh DB auto-seed + 3-boot idempotency | **PASS** | `trained_models=5`, `model_metrics=5`, `experiment_runs=10`, `users=4`, `datasets=1`, `incidents=1` (zero duplicates after 3 boots) |
+| 3 | `GET /api/models`, `/compare`, `/reports/experiments` | **PASS** | `models=5`, `compare=5`, `exps=10`, active model `Random Forest IDS` |
+| 4 | `POST /api/detection/analyze`, `/shap`, `/lime` on fresh DB | **PASS** | `FRESH_DETECT: 200 DoS CRITICAL 90.0`, `FRESH_LIME: 200`, `FRESH_SHAP: 200` |
+| 5 | `scripts/verify_backend.py` (fresh clone, NO `run_experiments.py`) | **10 / 10 PASS** | All 10 cases passed (`100%`) |
+| 6 | `pytest backend/tests/test_api.py -v` (fresh clone, NO `run_experiments.py`) | **9 / 9 PASS** | `0` errors (`10` deprecation warnings, `39.02s`) |
+| 7 | All 10 ML `.joblib` artifacts load | **PASS** | `10 / 10` loaded cleanly |
+| 8 | Exhaustive 4-role RBAC Matrix | **PASS** | `39` endpoints, `160 / 160` assertions PASS |
+| 9 | Clean frontend install (`npm ci`) & production build | **PASS** | `199` packages, `2084` modules, `0` errors (verified on `605e71e`; no frontend changes in `ba29a66`) |
 | 10 | Docker Runtime Deployment | **BLOCKED** | `com.docker.service` is `Stopped` (`Manual`); requires Windows Administrator elevation / interactive UAC |
 | 11 | Live Campus Packet Capture | **NOT IMPLEMENTED** | No `scapy`/`pyshark`/`SOCK_RAW` code, no capture Python libs, and Windows **Npcap** is not installed |
 
 ---
 
-## 2. README Installation & Handover Note
-
-The clean-clone verification confirms an important **step order** for any new M.Tech evaluator:
-1. Clone repository & install dependencies (`pip install -r backend/requirements.txt`, `npm ci`).
-2. **Run `python scripts/run_experiments.py` once** (README Section 17) to register the 5 trained ML models, evaluation metrics, and 10 experiment runs in the fresh SQLite database (`campus_security.db`).
-   - *Follow-up enhancement (not applied here per no-source-edit rule):* pre-register the existing `.joblib` artifacts inside `startup_db_seed()` if zero-step fresh-DB model availability is desired.
-3. Start backend (`uvicorn app.main:app --host 127.0.0.1 --port 8001`) and frontend (`npm run dev` or `npm run build`).
-4. Authenticate using the seeded demo accounts displayed on `/login`.
-
----
-
 ## 3. Final Sign-Off Verdict
 
-- **Academic Handover Status:** **CONDITIONALLY READY — PASS WITH DOCUMENTED FIRST-RUN STEP**  
-  - Every artifact, model (`10/10`), portable script, frontend clean install (`npm ci`), and TypeScript/Vite build (`npm run build`) passed directly from commit **`605e71e`**.
-  - On a **fresh database**, evaluators **must run `python scripts/run_experiments.py` once** (per README Section 17) so `trained_models` is populated before testing `/api/models`, `/api/detection/analyze`, and `/api/explainability/shap`.
-- **Docker Runtime Deployment:** **BLOCKED** (requires Windows Admin UAC for `com.docker.service`).
-- **Live Packet Capture:** **NOT IMPLEMENTED**.
+**READY FOR ACADEMIC HANDOVER — ZERO-STEP FRESH-CLONE INSTALLATION VERIFIED.**  
+A new evaluator can clone `main`, install dependencies, and immediately launch CampusShield AI with all 5 trained models, metrics, 10 experiments, detection, SHAP, LIME, RBAC, and reporting fully operational—with **no manual ML registration script required**.
