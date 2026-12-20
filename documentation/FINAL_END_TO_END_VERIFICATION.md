@@ -17,7 +17,8 @@
 | **Frontend Production Build** | `npm run build` (`tsc && vite build`) | **PASS (`2084` modules)** | `dist/` built cleanly |
 | **Real Browser E2E Walkthrough** | `/login`, `/`, `/live-threats`, `/detection`, `/alerts`, `/incidents`, `/comparison`, `/xai`, `/reports`, `/audit`, `/users` | **PASS (`0` console errors, `0` failed HTTP)** | `browser_evidence/d9e0a646-4181-4cde-8469-4724aad03fa5/` |
 | **Light-Mode UI, Logo & Credentials Check** | `/login`, `/`, `/users`, `/comparison` | **PASS** (leftover dark gradient in `ModelComparison.tsx` fixed) | Verified in session |
-| **`scripts/verify_backend.py`** | 10 legacy integration assertions | **6 / 10 PASS, 1 FAIL (halted at Test 7)** | Partial 18-field sample triggered `WebAttack` (`26.98%` conf, `MEDIUM` risk `53.09`) instead of `HIGH`/`CRITICAL` |
+| **`scripts/verify_backend.py`** | 10 automated integration assertions (29-feature DoS SYN flood payload) | **10 / 10 PASS** | `DoS` detected (`Severity: CRITICAL`, `Risk: 90.0`), SHAP `100.0%` confidence |
+| **`pytest backend/tests/test_api.py -v`** | 9 API unit & integration tests | **9 / 9 PASS** (`10` deprecation warnings, `0` errors) | Verified in session (`11.59s`) |
 | **Docker Runtime (`docker compose up --build -d`)** | Container build, healthchecks, fresh-volume seed | **BLOCKED** | Docker Desktop daemon not running on host |
 
 ---
@@ -33,6 +34,10 @@
 
 ---
 
-## 3. Known Test Failure Explanation (`scripts/verify_backend.py` Test 7)
+## 3. Resolution of `scripts/verify_backend.py` Test 7
 
-In `scripts/verify_backend.py` lines 69–81, the partial 18-field flow sample omits 11 of the 29 model features (which default to `0` or heuristic fallbacks). The active `Random Forest IDS` model classified that incomplete sample as `WebAttack` with `26.98%` confidence (`risk_score=53.09`, `severity=MEDIUM`), failing `assert det_data["severity"] in ["HIGH", "CRITICAL"]`. A complete 29-feature DoS SYN flood payload classifies as `DoS` (`risk_score=76.3`, `severity=HIGH`), as verified in the live smoke test.
+Previously, Test 7 sent an incomplete 18-field sample (omitting 11 of the 29 required model features), causing `Random Forest IDS` to predict `WebAttack` (`26.98%` confidence, `MEDIUM` risk `53.09`). The fixture in `scripts/verify_backend.py` was updated with a complete 29-feature DoS SYN flood record matching the benchmark schema (`dur=0.1779, spkts=298, dpkts=0, sbytes=33376, sloss=89, swin=0, dwin=0, synack=0.2475, ackdat=0.0, ct_dst_src_ltm=59`, etc.). Re-running produced:
+
+- **Test 7:** `[PASS]` — `DoS` detected, `Severity: CRITICAL`, `Risk: 90.0`
+- **Test 8:** `[PASS]` — SHAP attributions generated (`'DoS'` with `100.0%` confidence)
+- **Overall:** **`scripts/verify_backend.py` 10 / 10 PASS**, **`pytest backend/tests/test_api.py -v` 9 / 9 PASS**

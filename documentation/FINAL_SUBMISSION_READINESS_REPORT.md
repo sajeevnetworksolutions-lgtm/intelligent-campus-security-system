@@ -24,6 +24,7 @@
 - [x] Isolation Forest properly reported as binary anomaly detector (`94.16%` recall, `34.46%` FPR, `76.09%` F1)
 - [x] Dynamic SHAP & LIME explainability verified over live HTTP
 - [x] Automated PDF & CSV research reports verified (`%PDF` header)
+- [x] Backend automated suites: **`scripts/verify_backend.py` (10/10 PASS)** & **`pytest backend/tests/test_api.py -v` (9/9 PASS)**
 - [x] `npx tsc --noEmit` & `npm run build` passed (`0` errors)
 - [x] Live browser E2E walkthrough passed (`0` console errors, `0` failed HTTP requests)
 - [x] DB persistence verified across full backend restart

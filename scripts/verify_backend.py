@@ -65,14 +65,21 @@ def run_verification():
         assert rec_model is not None
         print(f"[PASS] Test 6: Multi-Model Evaluation & Comparative Ranking (Top: {rec_model['algorithm']} with F1: {rec_model['f1_score']*100:.2f}%)")
 
-        # Test 7: Intrusion Detection Analysis
+        # Test 7: Intrusion Detection Analysis (Complete 29-feature DoS SYN flood payload)
         traffic_sample = {
             "source_ip": "198.51.100.88",
             "destination_ip": "10.10.1.10",
-            "dur": 0.002, "proto": "tcp", "service": "http",
-            "spkts": 240, "dpkts": 2, "sbytes": 12000, "dbytes": 80,
-            "rate": 121000.0, "sttl": 64, "dttl": 0, "sload": 48000000.0, "dload": 320000.0,
-            "ct_srv_src": 55, "ct_state_ttl": 2, "ct_dst_ltm": 48, "ct_src_dport_ltm": 42
+            "dur": 0.1779, "proto": "tcp", "service": "http",
+            "spkts": 298, "dpkts": 0, "sbytes": 33376, "dbytes": 0,
+            "rate": 1674.82, "sttl": 64, "dttl": 0,
+            "sload": 1500639.61, "dload": 0.0,
+            "sloss": 89, "dloss": 0,
+            "sjit": 0.158, "djit": 0.0,
+            "swin": 0, "dwin": 0,
+            "tcprtt": 0.275, "synack": 0.2475, "ackdat": 0.0,
+            "smean": 112.0, "dmean": 0.0,
+            "ct_srv_src": 41, "ct_state_ttl": 2, "ct_dst_ltm": 28,
+            "ct_src_dport_ltm": 44, "ct_dst_sport_ltm": 1, "ct_dst_src_ltm": 59
         }
         det_resp = client.post("/api/detection/analyze", json=traffic_sample, headers=headers)
         assert det_resp.status_code == 200
