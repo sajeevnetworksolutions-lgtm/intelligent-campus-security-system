@@ -7,33 +7,54 @@
 
 ---
 
-## 1. Executive Verdict
+## 1. Status Overview
 
-**READY FOR M.TECH ACADEMIC SUBMISSION & LIVE DEMO** *(Docker container runtime check marked `BLOCKED` solely because the Docker Desktop daemon was not running on this host).*
-
----
-
-## 2. Final Submission Checklist
-
-- [x] Complete FastAPI backend (13 routers, 38 OpenAPI paths, WebSocket `/ws/security-events`, `/health`)
-- [x] Automatic DB initialization & seeding via FastAPI `lifespan` (14 SQLite tables)
-- [x] Secure authentication (`bcrypt` 12-round hashing, PyJWT `HS256`) & 4-tier RBAC (`Super Administrator`, `Security Administrator`, `Faculty`, `Student`)
-- [x] Complete React 18 + TypeScript + Vite frontend (**light mode only**, **CampusShield AI** logo & favicon, clickable demo login credentials on `/login`)
-- [x] All 5 ML models trained, serialized (`.joblib`), and independently evaluated with zero train/test leakage
-- [x] XGBoost latency discrepancy resolved (`0.0036 ms/sample` warm batch vs `0.0332 ms/sample` cold batch vs `0.99 ms/call` single-row online)
-- [x] Isolation Forest properly reported as binary anomaly detector (`94.16%` recall, `34.46%` FPR, `76.09%` F1)
-- [x] Dynamic SHAP & LIME explainability verified over live HTTP
-- [x] Automated PDF & CSV research reports verified (`%PDF` header)
-- [x] Backend automated suites: **`scripts/verify_backend.py` (10/10 PASS)** & **`pytest backend/tests/test_api.py -v` (9/9 PASS)**
-- [x] `npx tsc --noEmit` & `npm run build` passed (`0` errors)
-- [x] Live browser E2E walkthrough passed (`0` console errors, `0` failed HTTP requests)
-- [x] DB persistence verified across full backend restart
-- [x] Git hygiene verified (no `.env`, secrets, local `.db`, or test PDFs committed)
-- [ ] **BLOCKED (Host):** `docker compose up --build -d` (requires Docker Desktop daemon started manually on host)
+Every automated check that can execute without Windows Administrator elevation has been run and verified. **Only Docker runtime deployment remains `BLOCKED`.**
 
 ---
 
-## 3. Demo Credentials
+## 2. Verified PASS
+
+| Area | Evidence / Measured Result |
+|---|---|
+| **Exhaustive 4-Role RBAC Matrix** | **39 protected endpoints, 160 / 160 assertions PASS, 0 FAIL** — see [`RBAC_MATRIX_AUDIT_REPORT.md`](RBAC_MATRIX_AUDIT_REPORT.md) |
+| **Authentication & Token Hygiene** | All 4 seeded role logins (`admin`, `soc_analyst`, `faculty_user`, `student_user`) return `200`; missing JWT & invalid JWT return `401`; all 4 DB hashes are 60-char `$2b$` bcrypt (12 rounds) |
+| **Backend Automated Suite (`scripts/verify_backend.py`)** | **10 / 10 PASS** (complete 29-feature DoS SYN flood → `DoS`, `CRITICAL`, Risk `90.0`, SHAP `100.0%` confidence) |
+| **Pytest Suite (`pytest backend/tests/test_api.py -v`)** | **9 / 9 PASS** (`0` errors, `10` deprecation warnings) |
+| **Live HTTP & WebSocket Smoke Test** | **40 / 40 PASS** across 38 OpenAPI paths + `WS /ws/security-events` (`101`, `{"type":"pong"}`) |
+| **Health Endpoint & DB Persistence** | `GET /health` → `200 {"status":"healthy","database":"ok",...}`; test incident `INC-20261220-1DB236` (`ID=3`) survived full backend restart |
+| **Dataset & Leakage Audit** | `15,000 × 31` (`29` features, `7` classes), `0` missing, `0` duplicates, **`0` train/test exact feature overlap** |
+| **ML Models (All 5 Trained & Verified)** | XGBoost `99.89%` F1 (`0.00363 ms/sample` warm batch, `0.9920 ms/call` single-row online); Random Forest `99.84%` F1 (`0.09%` FPR); SVM `99.55%` F1; Decision Tree `99.03%` F1; Isolation Forest binary anomaly **`94.16%` recall / `34.46%` FPR** (`76.09%` F1) |
+| **Explainable AI (SHAP & LIME)** | Both dynamically executed over live HTTP (`POST /api/explainability/shap`, `POST /api/explainability/lime`) |
+| **PDF & CSV Research Reports** | Verified valid `%PDF` binary & CSV export |
+| **Frontend Build & TypeScript** | `npx tsc --noEmit` (`0` errors), `npm run build` (`2084` modules, `dist/` built cleanly) |
+| **Light-Mode UI, Logo & Demo Credentials** | Verified in real browser (`0` console errors, `0` failed HTTP requests); **CampusShield AI** SVG logo + favicon + clickable demo credential cards on `/login` |
+| **Compose Configuration & Safe Port Mapping** | `docker compose config` **PASS** (`backend` mapped `8001:8000` to protect unrelated app on `8000`, `frontend` `5173:80`, `/health` check, `backend_data:/app/data`) |
+| **Git Hygiene** | No `.env`, secrets, local `.db`, caches, or generated test PDFs committed |
+
+---
+
+## 3. Verified FAIL
+
+- **None** across current source code, API, RBAC, ML, frontend build, or browser checks. *(Earlier `scripts/verify_backend.py` Test 7 failure and earlier `rbac_matrix_audit.py` 2-mismatch script bug were both resolved and re-verified as PASS.)*
+
+---
+
+## 4. BLOCKED
+
+- **Docker Container Runtime (`docker compose up --build -d`):** `com.docker.service` is `Stopped` (`Manual`) and WSL2 `docker-desktop` is `Stopped`. `Start-Service com.docker.service` fails with `Cannot open com.docker.service service on computer '.'` (requires Windows Administrator elevation / interactive UAC). See [`DOCKER_DEPLOYMENT_VERIFICATION.md`](DOCKER_DEPLOYMENT_VERIFICATION.md) for exact manual steps.
+
+---
+
+## 5. NOT TESTED
+
+- **Authorized mutating write calls inside the RBAC matrix** (`SKIPPED_MUT` for allowed roles on `POST`/`PUT`/`DELETE` endpoints) to avoid modifying/deleting live database records; unauthorized write attempts were verified (`403`). Core `POST /api/incidents`, `POST /api/incidents/{id}/notes`, `POST /api/detection/analyze`, and `POST /api/alerts/{id}/create-incident` **were** separately tested in `verify_backend.py` and `pytest`.
+- **Docker fresh-volume seeding & container-restart persistence** (blocked by Docker Desktop daemon).
+- **Live campus packet capture** (project uses benchmark flow datasets & safe simulation mode, not promiscuous packet sniffing).
+
+---
+
+## 6. Demo Credentials
 
 | Role | Username | Password |
 |---|---|---|
