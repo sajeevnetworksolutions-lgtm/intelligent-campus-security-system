@@ -44,7 +44,7 @@ This platform bridges the gap between theoretical machine learning research and 
 ## 2. Abstract & Problem Statement
 
 ### Abstract
-Campus computer networks face an evolving threat landscape characterized by distributed denial-of-service (DoS) campaigns, stealthy reconnaissance port scans, automated credential stuffing, and insider privilege escalation. Traditional perimeter defenses relying on static signatures and manual threshold inspection suffer from high false-alarm rates and inability to identify zero-day polymorphic traffic patterns. This project designs, evaluates, and deploys a unified Intelligent Campus Security System combining five supervised and unsupervised machine learning models (XGBoost, Random Forest, Support Vector Machines, Decision Trees, and Isolation Forests), transparent multi-factor risk scoring, game-theoretic explainability via SHAP, and local surrogate reasoning via LIME. Evaluated on a 15,000-flow campus benchmark derived from the UNSW-NB15 and CIC-IDS2017 feature spaces, the proposed XGBoost classifier achieves **99.89% Accuracy**, **99.89% F1-Score**, and a low **0.18% False Positive Rate** with **sub-millisecond inference latency (0.0068 ms/record)**.
+Campus computer networks face an evolving threat landscape characterized by distributed denial-of-service (DoS) campaigns, stealthy reconnaissance port scans, automated credential stuffing, and insider privilege escalation. Traditional perimeter defenses relying on static signatures and manual threshold inspection suffer from high false-alarm rates and inability to identify zero-day polymorphic traffic patterns. This project designs, evaluates, and deploys a unified Intelligent Campus Security System combining five supervised and unsupervised machine learning models (XGBoost, Random Forest, Support Vector Machines, Decision Trees, and Isolation Forests), transparent multi-factor risk scoring, game-theoretic explainability via SHAP, and local surrogate reasoning via LIME. Evaluated on a 15,000-flow campus benchmark derived from the UNSW-NB15 and CIC-IDS2017 feature schemas across 7 traffic classes, the proposed XGBoost classifier achieves **99.89% Accuracy**, **99.89% F1-Score**, and a low **0.18% False Positive Rate** with **sub-millisecond inference latency (0.0033 ms/record)**.
 
 ### Problem Statement
 1. **High Infiltration Velocity:** Attacks against campus endpoints (LMS, student records, lab clusters) propagate faster than manual SOC triage can respond.
@@ -154,7 +154,7 @@ flowchart TD
 1. **XGBoost (Extreme Gradient Boosting):**
    - *Role:* Primary High-Performance Classifier.
    - *Architecture:* Multi-class softmax booster with histogram tree method, depth 6, learning rate 0.1, 100 estimators.
-   - *Performance:* **99.89% Accuracy, 99.89% F1-Score, 0.0068 ms Latency**.
+   - *Performance:* **99.89% Accuracy, 99.89% F1-Score, 0.0033 ms Latency**.
 2. **Random Forest Classifier:**
    - *Role:* Robust Bagging Ensemble.
    - *Architecture:* 100 estimators, Gini impurity criterion, sqrt feature subsampling.
@@ -166,7 +166,7 @@ flowchart TD
 4. **Decision Tree Classifier:**
    - *Role:* Ultra-Low Latency Rule Extractor.
    - *Architecture:* CART algorithm with max depth 12.
-   - *Performance:* **99.04% Accuracy, 0.0005 ms Latency**.
+   - *Performance:* **99.04% Accuracy, 0.0002 ms Latency**.
 5. **Isolation Forest:**
    - *Role:* Unsupervised Novelty & Zero-Day Anomaly Detector.
    - *Architecture:* 100 isolation trees with 5% expected contamination.
@@ -178,28 +178,24 @@ flowchart TD
 
 - **Dataset Name:** `campus_cybersecurity_benchmark.csv`
 - **Location:** `datasets/raw/campus_cybersecurity_benchmark.csv`
-- **Record Count:** 15,000 verified network flow records
-- **Feature Schema:** Derived from the standardized UNSW-NB15 and CIC-IDS2017 intrusion benchmark specifications.
-- **Feature Space (18 Core Network Features):**
-  - `duration`: Connection duration in seconds.
-  - `src_bytes`: Bytes sent from source to destination.
-  - `dst_bytes`: Bytes sent from destination to source.
-  - `src_pkts`: Total packet count from source.
-  - `dst_pkts`: Total packet count from destination.
-  - `sload` / `dload`: Source/destination bits per second.
-  - `spkts` / `dpkts`: Packet counts per direction.
-  - `swin` / `dwin`: TCP window sizes.
-  - `stcpb` / `dtcpb`: TCP base sequence numbers.
-  - `smeansz` / `dmeansz`: Mean packet sizes.
-  - `trans_depth`: Pipelined request depth.
-  - `res_bdy_len`: HTTP response body length.
-- **Label Distribution:**
-  - `Normal`: 7,500 records (50.0%)
-  - `DoS`: 2,250 records (15.0%)
-  - `PortScan`: 1,950 records (13.0%)
-  - `BruteForce`: 1,800 records (12.0%)
-  - `Infiltration`: 1,500 records (10.0%)
-- **Data Splitting:** 75% Train (11,250 records) / 25% Test (3,750 records) using stratified sampling to eliminate class imbalance artifacts.
+- **Record Count:** 15,000 verified network flow records (2,096,761 bytes; 0 missing values; 0 duplicate rows)
+- **Feature Schema:** Derived from the standardized UNSW-NB15 and CIC-IDS2017 intrusion benchmark specifications (31 columns total: 29 input features + `attack_cat` + `label`).
+- **Columns (31 Total):**
+  - *Flow & Protocol:* `dur`, `proto`, `service`
+  - *Packet & Byte Counters:* `spkts`, `dpkts`, `sbytes`, `dbytes`, `rate`, `smean`, `dmean`
+  - *TTL, Load & Loss:* `sttl`, `dttl`, `sload`, `dload`, `sloss`, `dloss`
+  - *Jitter, Window & TCP Handshake:* `sjit`, `djit`, `swin`, `dwin`, `tcprtt`, `synack`, `ackdat`
+  - *Connection Tracking:* `ct_srv_src`, `ct_state_ttl`, `ct_dst_ltm`, `ct_src_dport_ltm`, `ct_dst_sport_ltm`, `ct_dst_src_ltm`
+  - *Targets:* `attack_cat` (7-class label), `label` (binary target)
+- **Label Distribution (7 Classes):**
+  - `Normal`: 9,112 records (60.75%)
+  - `DoS`: 1,763 records (11.75%)
+  - `PortScan`: 1,440 records (9.60%)
+  - `BruteForce`: 1,062 records (7.08%)
+  - `Botnet`: 716 records (4.77%)
+  - `WebAttack`: 620 records (4.13%)
+  - `Infiltration`: 287 records (1.91%)
+- **Data Splitting:** 75% Train (11,250 records) / 25% Test (3,750 records) using stratified sampling (`random_state=42`). `StandardScaler` is fitted strictly on the training split to eliminate data leakage.
 
 ---
 
@@ -244,22 +240,27 @@ The frontend is an enterprise SOC application built with React 18, TypeScript, a
 
 The backend is built with FastAPI, SQLAlchemy ORM, and Pydantic v2 schemas:
 
-### Primary API Routes (`/api`)
+### Primary API Routes (`/api` & WebSocket)
 - `POST /api/auth/login` — Authenticate credentials, return JWT bearer token.
+- `POST /api/auth/register` — Register a new user account.
 - `GET /api/auth/me` — Return current authenticated user profile and permissions.
+- `POST /api/auth/logout` — Log out current user session.
+- `GET /api/users` / `POST /api/users` / `PUT /api/users/{user_id}` / `DELETE /api/users/{user_id}` — RBAC user governance (Admin only).
+- `GET /api/datasets` / `POST /api/datasets/upload` / `GET /api/datasets/{dataset_id}/validation` / `DELETE /api/datasets/{dataset_id}` — Dataset repository & validation.
 - `GET /api/models` — List all registered ML models with status, accuracy, and file paths.
-- `POST /api/models/train` — Asynchronously retrain algorithms on selected dataset.
-- `POST /api/detection/predict` — Perform real-time ML inference and risk scoring on flow features.
-- `POST /api/detection/predict-batch` — Perform high-speed vector prediction on batch CSV data.
-- `GET /api/alerts` — Fetch paginated alerts filtered by severity and status.
-- `PATCH /api/alerts/{id}` — Update alert triage status.
-- `GET /api/incidents` — Retrieve incident investigation tickets.
-- `POST /api/incidents` — Create a new security incident case.
-- `POST /api/explainability/explain` — Compute on-demand SHAP and LIME explanations.
-- `POST /api/simulation/trigger` — Trigger controlled attack packet generation.
-- `GET /api/reports/generate-pdf` — Compile and download formal ReportLab research PDF report.
+- `POST /api/models/train` — Train selected algorithm on a dataset.
+- `GET /api/models/{model_id}/metrics` / `POST /api/models/{model_id}/activate` / `GET /api/models/compare` — Model metrics, activation, and benchmark comparison.
+- `POST /api/detection/analyze` — Perform real-time ML inference and risk scoring on a single flow record.
+- `POST /api/detection/analyze-batch` — Perform batch vector prediction on CSV flow data.
+- `GET /api/detection/events` — Retrieve stored detection events.
+- `GET /api/analytics/overview` / `threat-distribution` / `timeline` / `uba-profiles` — SOC analytics & UBA profiles.
+- `GET /api/alerts` / `GET /api/alerts/{alert_id}` / `PUT /api/alerts/{alert_id}` / `POST /api/alerts/{alert_id}/create-incident` — Alert triage & escalation.
+- `GET /api/incidents` / `POST /api/incidents` / `GET /api/incidents/{incident_id}` / `PUT /api/incidents/{incident_id}` / `POST /api/incidents/{incident_id}/notes` — Incident case management.
+- `POST /api/explainability/shap` & `POST /api/explainability/lime` — Compute on-demand SHAP and LIME explanations.
+- `GET /api/simulation/scenarios` / `POST /api/simulation/trigger/{scenario_code}` / `POST /api/simulation/trigger-uba-attack` — Controlled attack simulation.
+- `GET /api/reports/experiments` / `GET /api/reports/experiments/{exp_id}/pdf` / `GET /api/reports/experiments/{exp_id}/csv` — Formal ReportLab PDF & CSV exports.
 - `GET /api/audit/logs` — Query administrative audit trail.
-- `WS /api/ws/threats` — WebSocket stream broadcasting live telemetry and alerts.
+- `WS /ws/security-events` — WebSocket stream broadcasting live security events and alerts.
 
 ---
 
@@ -282,20 +283,20 @@ The machine learning models were independently evaluated using 3,750 held-out te
 
 *Actual experimental metrics calculated from held-out test evaluation:*
 
-| Model | Accuracy | Precision | Recall | F1-Score | False Positive Rate | Inference Latency | Training Time | Operational Status |
-|---|---|---|---|---|---|---|---|---|
-| **XGBoost Classifier** | **99.89%** | **99.90%** | **99.89%** | **99.89%** | **0.18%** | **0.0068 ms** | 1.84 s | **Production Primary** |
-| **Random Forest** | 99.84% | 99.84% | 99.84% | 99.84% | 0.09% | 0.0325 ms | 2.15 s | Evaluated / Backup |
-| **Support Vector Machine** | 99.55% | 99.57% | 99.55% | 99.55% | 0.48% | 0.1605 ms | 4.92 s | Evaluated |
-| **Decision Tree** | 99.04% | 99.03% | 99.04% | 99.03% | 0.66% | 0.0005 ms | 0.28 s | Ultra-Fast Edge |
-| **Isolation Forest** | 44.59% | 57.83% | 44.59% | 47.76% | 34.46% | 0.0259 ms | 0.82 s | Zero-Day Anomaly |
+| Model | Accuracy | Precision | Recall | F1-Score | False Positive Rate | Inference Latency | Operational Status |
+|---|---|---|---|---|---|---|---|
+| **XGBoost Classifier** | **99.89%** | **99.90%** | **99.89%** | **99.89%** | **0.18%** | **0.0033 ms** | **Production Primary** |
+| **Random Forest** | 99.84% | 99.84% | 99.84% | 99.84% | 0.09% | 0.0095 ms | Evaluated / Backup |
+| **Support Vector Machine** | 99.55% | 99.57% | 99.55% | 99.55% | 0.48% | 0.0299 ms | Evaluated |
+| **Decision Tree** | 99.04% | 99.03% | 99.04% | 99.03% | 0.66% | 0.0002 ms | Ultra-Fast Edge |
+| **Isolation Forest** | 44.59% | 57.83% | 44.59% | 47.76% | 34.46% | 0.0055 ms | Zero-Day Anomaly |
 
 ---
 
 ## 12. Security Considerations & RBAC
 
 1. **Authentication:** Industry-standard OAuth2 password bearer flow with cryptographically signed JSON Web Tokens (HS256).
-2. **Password Security:** Multi-round adaptive salting and hashing via `passlib` with the Bcrypt algorithm.
+2. **Password Security:** Multi-round adaptive salting and hashing via `bcrypt` (12 rounds).
 3. **Role-Based Access Control:** Strict permission decorators guarding administrative endpoints:
    - `Super Administrator`: User governance, model retraining, dataset deletion, system configuration.
    - `Security Administrator`: Incident investigation, alert resolution, live attack simulation.
@@ -509,7 +510,7 @@ This script:
 1. **Holistic Threat Architecture:** Bridged traditional network intrusion detection (NIDS) with User Behaviour Analytics (UBA) in a single institutional SOC platform.
 2. **Explainable AI Integration:** Integrated game-theoretic SHAP and surrogate LIME explanations into live cybersecurity triage workflows to eliminate black-box opacity.
 3. **Transparent Risk Scoring:** Developed an interpretable multi-factor risk scoring formula combining model confidence, threat weights, and environmental risk multipliers.
-4. **Sub-Millisecond Inference:** Validated that gradient-boosted decision trees (XGBoost) achieve 99.89% detection accuracy while maintaining 0.0068 ms inference latency, enabling line-rate campus packet inspection.
+4. **Sub-Millisecond Inference:** Validated that gradient-boosted decision trees (XGBoost) achieve 99.89% detection accuracy while maintaining 0.0033 ms per-sample inference latency, enabling line-rate campus packet inspection.
 
 ---
 
