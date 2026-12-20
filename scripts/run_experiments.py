@@ -3,7 +3,7 @@ import os
 import json
 import time
 
-sys.path.insert(0, r'C:\Users\91990\.gemini\antigravity\scratch\intelligent-campus-security\backend')
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'backend')))
 
 from app.database.session import SessionLocal, Base, engine
 from app.main import startup_db_seed

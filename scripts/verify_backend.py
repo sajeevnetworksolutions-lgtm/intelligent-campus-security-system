@@ -2,9 +2,10 @@ import sys
 import os
 import json
 
-sys.path.insert(0, r'C:\Users\91990\.gemini\antigravity\scratch\intelligent-campus-security\backend')
+import tempfile
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'backend')))
 
-os.environ["MPLCONFIGDIR"] = r"C:\Users\91990\AppData\Local\Temp"
+os.environ["MPLCONFIGDIR"] = tempfile.gettempdir()
 
 from fastapi.testclient import TestClient
 from app.main import app

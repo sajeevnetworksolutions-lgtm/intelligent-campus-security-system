@@ -17,7 +17,7 @@ from sklearn.metrics import (
 from sklearn.preprocessing import label_binarize
 
 # Setup Paths
-BASE_DIR = r'C:\Users\91990\.gemini\antigravity\scratch\intelligent-campus-security'
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 BACKEND_DIR = os.path.join(BASE_DIR, 'backend')
 DATASETS_DIR = os.path.join(BASE_DIR, 'datasets')
 MODELS_DIR = os.path.join(BASE_DIR, 'ml_models', 'trained')
