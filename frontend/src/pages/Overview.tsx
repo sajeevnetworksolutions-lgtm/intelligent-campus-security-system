@@ -57,80 +57,80 @@ export const OverviewPage: React.FC = () => {
       {/* Page Title */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-            <Activity className="w-5 h-5 text-blue-400" />
+          <h2 className="text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
+            <Activity className="w-5 h-5 text-blue-700" />
             Centralized Security Operations Center (SOC)
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600">
             Real-time telemetry, machine learning intrusion classification, and behavioral analytics
           </p>
         </div>
-        <div className="flex items-center space-x-2 font-mono text-xs text-slate-300 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">
-          <Clock className="w-3.5 h-3.5 text-blue-400" />
+        <div className="flex items-center space-x-2 font-mono text-xs text-slate-700 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg">
+          <Clock className="w-3.5 h-3.5 text-blue-700" />
           <span>Last Sync: {new Date().toLocaleTimeString()}</span>
         </div>
       </div>
 
       {/* KPI Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-4">
+        <div className="bg-white border border-slate-200 rounded-xl p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400">Monitored Flows</span>
-            <Activity className="w-4 h-4 text-blue-400" />
+            <span className="text-xs font-medium text-slate-600">Monitored Flows</span>
+            <Activity className="w-4 h-4 text-blue-700" />
           </div>
           <div className="mt-2">
-            <span className="text-2xl font-bold text-white font-mono">
+            <span className="text-2xl font-bold text-slate-900 font-mono">
               {kpi?.total_events.toLocaleString() || '15,000'}
             </span>
           </div>
-          <p className="mt-1 text-[11px] text-emerald-400 flex items-center">
+          <p className="mt-1 text-[11px] text-emerald-700 flex items-center">
             <span className="font-semibold">{kpi?.normal_traffic_pct}%</span>
-            <span className="ml-1 text-slate-400">Normal traffic baseline</span>
+            <span className="ml-1 text-slate-600">Normal traffic baseline</span>
           </p>
         </div>
 
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-4">
+        <div className="bg-white border border-slate-200 rounded-xl p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400">Threats Identified</span>
-            <ShieldAlert className="w-4 h-4 text-rose-400" />
+            <span className="text-xs font-medium text-slate-600">Threats Identified</span>
+            <ShieldAlert className="w-4 h-4 text-rose-700" />
           </div>
           <div className="mt-2">
-            <span className="text-2xl font-bold text-rose-400 font-mono">
+            <span className="text-2xl font-bold text-rose-700 font-mono">
               {kpi?.total_threats.toLocaleString() || '0'}
             </span>
           </div>
-          <p className="mt-1 text-[11px] text-slate-400">
-            Critical Alerts: <span className="text-rose-400 font-semibold">{kpi?.critical_alerts}</span>
+          <p className="mt-1 text-[11px] text-slate-600">
+            Critical Alerts: <span className="text-rose-700 font-semibold">{kpi?.critical_alerts}</span>
           </p>
         </div>
 
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-4">
+        <div className="bg-white border border-slate-200 rounded-xl p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400">Suspicious Auth (UBA)</span>
-            <Users className="w-4 h-4 text-amber-400" />
+            <span className="text-xs font-medium text-slate-600">Suspicious Auth (UBA)</span>
+            <Users className="w-4 h-4 text-amber-700" />
           </div>
           <div className="mt-2">
-            <span className="text-2xl font-bold text-amber-400 font-mono">
+            <span className="text-2xl font-bold text-amber-700 font-mono">
               {kpi?.suspicious_login_attempts || '0'}
             </span>
           </div>
-          <p className="mt-1 text-[11px] text-slate-400">
-            Active Accounts: <span className="text-white font-semibold">{kpi?.active_users}</span>
+          <p className="mt-1 text-[11px] text-slate-600">
+            Active Accounts: <span className="text-slate-900 font-semibold">{kpi?.active_users}</span>
           </p>
         </div>
 
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-4">
+        <div className="bg-white border border-slate-200 rounded-xl p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400">Active Model Accuracy</span>
-            <Zap className="w-4 h-4 text-emerald-400" />
+            <span className="text-xs font-medium text-slate-600">Active Model Accuracy</span>
+            <Zap className="w-4 h-4 text-emerald-700" />
           </div>
           <div className="mt-2">
-            <span className="text-2xl font-bold text-emerald-400 font-mono">
+            <span className="text-2xl font-bold text-emerald-700 font-mono">
               {kpi?.active_model_accuracy}%
             </span>
           </div>
-          <p className="mt-1 text-[11px] text-slate-400 truncate">
-            Model: <span className="text-blue-400">{kpi?.active_model_name}</span>
+          <p className="mt-1 text-[11px] text-slate-600 truncate">
+            Model: <span className="text-blue-700">{kpi?.active_model_name}</span>
           </p>
         </div>
       </div>
@@ -138,13 +138,13 @@ export const OverviewPage: React.FC = () => {
       {/* Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Timeline Area Chart */}
-        <div className="lg:col-span-2 bg-[#0f172a] border border-slate-800 rounded-xl p-5">
+        <div className="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-blue-400" />
+            <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+              <TrendingUp className="w-4 h-4 text-blue-700" />
               Network Traffic & Threat Volume (Last 6 Hours)
             </h3>
-            <span className="text-[11px] text-slate-400 font-mono">Packets / Minute</span>
+            <span className="text-[11px] text-slate-600 font-mono">Packets / Minute</span>
           </div>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -159,11 +159,11 @@ export const OverviewPage: React.FC = () => {
                     <stop offset="95%" stopColor="#ef4444" stopOpacity={0.0}/>
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                <XAxis dataKey="time_label" stroke="#64748b" fontSize={11} />
-                <YAxis stroke="#64748b" fontSize={11} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="time_label" stroke="#475569" fontSize={11} />
+                <YAxis stroke="#475569" fontSize={11} />
                 <Tooltip
-                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '8px' }}
+                  contentStyle={{ backgroundColor: '#ffffff', borderColor: '#cbd5e1', borderRadius: '8px' }}
                   labelStyle={{ color: '#94a3b8' }}
                 />
                 <Area type="monotone" dataKey="normal_count" stroke="#3b82f6" fillOpacity={1} fill="url(#normGrad)" name="Normal Flows" />
@@ -174,9 +174,9 @@ export const OverviewPage: React.FC = () => {
         </div>
 
         {/* Threat Distribution Pie */}
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5">
-          <h3 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-400" />
+        <div className="bg-white border border-slate-200 rounded-xl p-5">
+          <h3 className="text-sm font-semibold text-slate-900 mb-4 flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 text-amber-700" />
             Threat Category Distribution
           </h3>
           <div className="h-48">
@@ -197,14 +197,14 @@ export const OverviewPage: React.FC = () => {
                   ))}
                 </Pie>
                 <Tooltip
-                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '8px' }}
+                  contentStyle={{ backgroundColor: '#ffffff', borderColor: '#cbd5e1', borderRadius: '8px' }}
                 />
               </PieChart>
             </ResponsiveContainer>
           </div>
           <div className="grid grid-cols-2 gap-2 mt-2">
             {threatDist.slice(0, 4).map((item, idx) => (
-              <div key={item.category} className="flex items-center text-[11px] text-slate-300">
+              <div key={item.category} className="flex items-center text-[11px] text-slate-700">
                 <span className="w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: COLORS[idx % COLORS.length] }}></span>
                 <span className="truncate">{item.category}: {item.percentage}%</span>
               </div>
@@ -216,13 +216,13 @@ export const OverviewPage: React.FC = () => {
       {/* Lower Grid: Recent Alerts and Events */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Recent Alerts Table */}
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5">
+        <div className="bg-white border border-slate-200 rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 text-rose-400" />
+            <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+              <ShieldAlert className="w-4 h-4 text-rose-700" />
               Active Security Alerts
             </h3>
-            <span className="text-xs text-blue-400 font-medium cursor-pointer hover:underline">View All</span>
+            <span className="text-xs text-blue-700 font-medium cursor-pointer hover:underline">View All</span>
           </div>
 
           <div className="space-y-3">
@@ -230,24 +230,24 @@ export const OverviewPage: React.FC = () => {
               <p className="text-xs text-slate-500 py-4 text-center">No active alerts recorded.</p>
             ) : (
               recentAlerts.map((alert) => (
-                <div key={alert.id} className="p-3 bg-slate-900/60 border border-slate-800 rounded-lg flex items-start justify-between">
+                <div key={alert.id} className="p-3 bg-slate-50 border border-slate-200 rounded-lg flex items-start justify-between">
                   <div className="space-y-1">
                     <div className="flex items-center space-x-2">
                       <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                        alert.severity === 'CRITICAL' ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30' :
-                        alert.severity === 'HIGH' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' :
-                        'bg-blue-500/20 text-blue-400 border border-blue-500/30'
+                        alert.severity === 'CRITICAL' ? 'bg-rose-100 text-rose-700 border border-rose-500/30' :
+                        alert.severity === 'HIGH' ? 'bg-amber-100 text-amber-700 border border-amber-500/30' :
+                        'bg-blue-100 text-blue-700 border border-blue-500/30'
                       }`}>
                         {alert.severity}
                       </span>
-                      <span className="text-xs font-semibold text-slate-200">{alert.title}</span>
+                      <span className="text-xs font-semibold text-slate-800">{alert.title}</span>
                     </div>
-                    <p className="text-[11px] text-slate-400 line-clamp-1">{alert.description}</p>
+                    <p className="text-[11px] text-slate-600 line-clamp-1">{alert.description}</p>
                     <p className="text-[10px] text-slate-500 font-mono">
                       Source: {alert.source_ip || 'Internal'} | Code: {alert.alert_code}
                     </p>
                   </div>
-                  <span className="text-[10px] text-slate-400 font-mono">{alert.status}</span>
+                  <span className="text-[10px] text-slate-600 font-mono">{alert.status}</span>
                 </div>
               ))
             )}
@@ -255,18 +255,18 @@ export const OverviewPage: React.FC = () => {
         </div>
 
         {/* Recent Classified Network Events */}
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5">
+        <div className="bg-white border border-slate-200 rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-              <Activity className="w-4 h-4 text-emerald-400" />
+            <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+              <Activity className="w-4 h-4 text-emerald-700" />
               Recent Flow Ingestion & Classification
             </h3>
-            <span className="text-xs text-blue-400 font-medium cursor-pointer hover:underline">Telemetry Feed</span>
+            <span className="text-xs text-blue-700 font-medium cursor-pointer hover:underline">Telemetry Feed</span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-900/80 text-slate-400 font-mono border-b border-slate-800">
+              <thead className="bg-slate-50 text-slate-600 font-mono border-b border-slate-200">
                 <tr>
                   <th className="py-2 px-3">Timestamp</th>
                   <th className="py-2 px-3">Source IP</th>
@@ -275,23 +275,23 @@ export const OverviewPage: React.FC = () => {
                   <th className="py-2 px-3">Risk</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800 font-mono">
+              <tbody className="divide-y divide-slate-200 font-mono">
                 {recentEvents.map((ev) => (
-                  <tr key={ev.id} className="hover:bg-slate-900/40">
-                    <td className="py-2 px-3 text-slate-400">{new Date(ev.timestamp).toLocaleTimeString()}</td>
-                    <td className="py-2 px-3 text-slate-300">{ev.source_ip}</td>
+                  <tr key={ev.id} className="hover:bg-slate-50">
+                    <td className="py-2 px-3 text-slate-600">{new Date(ev.timestamp).toLocaleTimeString()}</td>
+                    <td className="py-2 px-3 text-slate-700">{ev.source_ip}</td>
                     <td className="py-2 px-3">
                       <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                        ev.predicted_class === 'Normal' ? 'text-emerald-400 bg-emerald-500/10' : 'text-rose-400 bg-rose-500/10'
+                        ev.predicted_class === 'Normal' ? 'text-emerald-700 bg-emerald-50' : 'text-rose-700 bg-rose-50'
                       }`}>
                         {ev.predicted_class}
                       </span>
                     </td>
-                    <td className="py-2 px-3 text-slate-300">{(ev.confidence * 100).toFixed(1)}%</td>
+                    <td className="py-2 px-3 text-slate-700">{(ev.confidence * 100).toFixed(1)}%</td>
                     <td className="py-2 px-3">
                       <span className={`text-[10px] ${
-                        ev.severity === 'CRITICAL' ? 'text-rose-400 font-bold' :
-                        ev.severity === 'HIGH' ? 'text-amber-400' : 'text-slate-400'
+                        ev.severity === 'CRITICAL' ? 'text-rose-700 font-bold' :
+                        ev.severity === 'HIGH' ? 'text-amber-700' : 'text-slate-600'
                       }`}>
                         {ev.risk_score} ({ev.severity})
                       </span>

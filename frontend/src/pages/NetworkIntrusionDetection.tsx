@@ -87,21 +87,21 @@ export const NetworkIntrusionDetectionPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-          <Cpu className="w-5 h-5 text-blue-400" />
+        <h2 className="text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
+          <Cpu className="w-5 h-5 text-blue-700" />
           Network Intrusion Detection Engine
         </h2>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-600">
           Feed packet flow feature vectors into trained ML models for line-rate inference, classification, and risk scoring
         </p>
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-slate-800 space-x-6 text-xs font-semibold">
+      <div className="flex border-b border-slate-200 space-x-6 text-xs font-semibold">
         <button
           onClick={() => setActiveTab('single')}
           className={`pb-3 transition ${
-            activeTab === 'single' ? 'text-blue-400 border-b-2 border-blue-500' : 'text-slate-400 hover:text-white'
+            activeTab === 'single' ? 'text-blue-700 border-b-2 border-blue-500' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
           Single Record Analysis
@@ -109,7 +109,7 @@ export const NetworkIntrusionDetectionPage: React.FC = () => {
         <button
           onClick={() => setActiveTab('batch')}
           className={`pb-3 transition ${
-            activeTab === 'batch' ? 'text-blue-400 border-b-2 border-blue-500' : 'text-slate-400 hover:text-white'
+            activeTab === 'batch' ? 'text-blue-700 border-b-2 border-blue-500' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
           Batch CSV Traffic Ingestion
@@ -119,34 +119,34 @@ export const NetworkIntrusionDetectionPage: React.FC = () => {
       {activeTab === 'single' ? (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Form */}
-          <div className="lg:col-span-2 bg-[#0f172a] border border-slate-800 rounded-xl p-5">
-            <h3 className="text-sm font-semibold text-white mb-4">Input Network Flow Record</h3>
+          <div className="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-5">
+            <h3 className="text-sm font-semibold text-slate-900 mb-4">Input Network Flow Record</h3>
             <form onSubmit={handleAnalyzeSingle} className="space-y-4 text-xs font-mono">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="text-slate-400">Source IP</label>
+                  <label className="text-slate-600">Source IP</label>
                   <input
                     type="text"
                     value={formData.source_ip}
                     onChange={(e) => handleInputChange('source_ip', e.target.value)}
-                    className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                    className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="text-slate-400">Destination IP</label>
+                  <label className="text-slate-600">Destination IP</label>
                   <input
                     type="text"
                     value={formData.destination_ip}
                     onChange={(e) => handleInputChange('destination_ip', e.target.value)}
-                    className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                    className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="text-slate-400">Protocol</label>
+                  <label className="text-slate-600">Protocol</label>
                   <select
                     value={formData.proto}
                     onChange={(e) => handleInputChange('proto', e.target.value)}
-                    className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                    className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   >
                     <option value="tcp">TCP</option>
                     <option value="udp">UDP</option>
@@ -155,89 +155,89 @@ export const NetworkIntrusionDetectionPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-slate-400">Service</label>
+                  <label className="text-slate-600">Service</label>
                   <input
                     type="text"
                     value={formData.service}
                     onChange={(e) => handleInputChange('service', e.target.value)}
-                    className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                    className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="text-slate-400">Duration (dur)</label>
+                  <label className="text-slate-600">Duration (dur)</label>
                   <input
                     type="number"
                     step="0.0001"
                     value={formData.dur}
                     onChange={(e) => handleInputChange('dur', parseFloat(e.target.value) || 0)}
-                    className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                    className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="text-slate-400">Rate (pkts/s)</label>
+                  <label className="text-slate-600">Rate (pkts/s)</label>
                   <input
                     type="number"
                     step="0.1"
                     value={formData.rate}
                     onChange={(e) => handleInputChange('rate', parseFloat(e.target.value) || 0)}
-                    className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                    className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   />
                 </div>
 
                 <div>
-                  <label className="text-slate-400">Source Packets (spkts)</label>
+                  <label className="text-slate-600">Source Packets (spkts)</label>
                   <input
                     type="number"
                     value={formData.spkts}
                     onChange={(e) => handleInputChange('spkts', parseInt(e.target.value) || 0)}
-                    className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                    className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="text-slate-400">Dest Packets (dpkts)</label>
+                  <label className="text-slate-600">Dest Packets (dpkts)</label>
                   <input
                     type="number"
                     value={formData.dpkts}
                     onChange={(e) => handleInputChange('dpkts', parseInt(e.target.value) || 0)}
-                    className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                    className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="text-slate-400">Source Bytes (sbytes)</label>
+                  <label className="text-slate-600">Source Bytes (sbytes)</label>
                   <input
                     type="number"
                     value={formData.sbytes}
                     onChange={(e) => handleInputChange('sbytes', parseInt(e.target.value) || 0)}
-                    className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                    className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   />
                 </div>
 
                 <div>
-                  <label className="text-slate-400">TCP RTT (tcprtt)</label>
+                  <label className="text-slate-600">TCP RTT (tcprtt)</label>
                   <input
                     type="number"
                     step="0.001"
                     value={formData.tcprtt}
                     onChange={(e) => handleInputChange('tcprtt', parseFloat(e.target.value) || 0)}
-                    className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                    className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="text-slate-400">ct_srv_src</label>
+                  <label className="text-slate-600">ct_srv_src</label>
                   <input
                     type="number"
                     value={formData.ct_srv_src}
                     onChange={(e) => handleInputChange('ct_srv_src', parseInt(e.target.value) || 0)}
-                    className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                    className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="text-slate-400">ct_dst_src_ltm</label>
+                  <label className="text-slate-600">ct_dst_src_ltm</label>
                   <input
                     type="number"
                     value={formData.ct_dst_src_ltm}
                     onChange={(e) => handleInputChange('ct_dst_src_ltm', parseInt(e.target.value) || 0)}
-                    className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                    className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   />
                 </div>
               </div>
@@ -255,15 +255,15 @@ export const NetworkIntrusionDetectionPage: React.FC = () => {
           </div>
 
           {/* Results Panel */}
-          <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+          <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
             <div>
-              <h3 className="text-sm font-semibold text-white mb-4">Detection Outcome</h3>
+              <h3 className="text-sm font-semibold text-slate-900 mb-4">Detection Outcome</h3>
               {singleResult ? (
                 <div className="space-y-4">
                   <div className={`p-4 rounded-xl border text-center ${
                     singleResult.predicted_class === 'Normal' ?
-                    'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' :
-                    'bg-rose-500/10 border-rose-500/30 text-rose-400'
+                    'bg-emerald-50 border-emerald-500/30 text-emerald-700' :
+                    'bg-rose-50 border-rose-500/30 text-rose-700'
                   }`}>
                     <span className="text-xs uppercase tracking-wider font-mono">Predicted Activity</span>
                     <h4 className="text-2xl font-bold mt-1">{singleResult.predicted_class}</h4>
@@ -271,32 +271,32 @@ export const NetworkIntrusionDetectionPage: React.FC = () => {
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 text-xs font-mono">
-                    <div className="bg-slate-900/60 p-2.5 rounded border border-slate-800">
-                      <span className="text-slate-400">Risk Score:</span>
-                      <p className="text-sm font-bold text-white mt-0.5">{singleResult.risk_score} / 100</p>
+                    <div className="bg-slate-50 p-2.5 rounded border border-slate-200">
+                      <span className="text-slate-600">Risk Score:</span>
+                      <p className="text-sm font-bold text-slate-900 mt-0.5">{singleResult.risk_score} / 100</p>
                     </div>
-                    <div className="bg-slate-900/60 p-2.5 rounded border border-slate-800">
-                      <span className="text-slate-400">Severity:</span>
+                    <div className="bg-slate-50 p-2.5 rounded border border-slate-200">
+                      <span className="text-slate-600">Severity:</span>
                       <p className={`text-sm font-bold mt-0.5 ${
-                        singleResult.severity === 'CRITICAL' ? 'text-rose-400' :
-                        singleResult.severity === 'HIGH' ? 'text-amber-400' : 'text-blue-400'
+                        singleResult.severity === 'CRITICAL' ? 'text-rose-700' :
+                        singleResult.severity === 'HIGH' ? 'text-amber-700' : 'text-blue-700'
                       }`}>
                         {singleResult.severity}
                       </p>
                     </div>
-                    <div className="bg-slate-900/60 p-2.5 rounded border border-slate-800">
-                      <span className="text-slate-400">Inference Latency:</span>
-                      <p className="text-sm font-bold text-white mt-0.5">{singleResult.detection_latency_ms} ms</p>
+                    <div className="bg-slate-50 p-2.5 rounded border border-slate-200">
+                      <span className="text-slate-600">Inference Latency:</span>
+                      <p className="text-sm font-bold text-slate-900 mt-0.5">{singleResult.detection_latency_ms} ms</p>
                     </div>
-                    <div className="bg-slate-900/60 p-2.5 rounded border border-slate-800">
-                      <span className="text-slate-400">Alert Spawned:</span>
-                      <p className="text-sm font-bold text-white mt-0.5">{singleResult.alert_generated ? 'YES' : 'NO'}</p>
+                    <div className="bg-slate-50 p-2.5 rounded border border-slate-200">
+                      <span className="text-slate-600">Alert Spawned:</span>
+                      <p className="text-sm font-bold text-slate-900 mt-0.5">{singleResult.alert_generated ? 'YES' : 'NO'}</p>
                     </div>
                   </div>
 
-                  <div className="bg-slate-900/70 p-3 rounded-lg border border-slate-800 text-xs">
-                    <span className="text-slate-400 font-semibold block mb-1">Risk Logic Explanation:</span>
-                    <p className="text-slate-300 leading-relaxed">{singleResult.explanation}</p>
+                  <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs">
+                    <span className="text-slate-600 font-semibold block mb-1">Risk Logic Explanation:</span>
+                    <p className="text-slate-700 leading-relaxed">{singleResult.explanation}</p>
                   </div>
                 </div>
               ) : (
@@ -310,17 +310,17 @@ export const NetworkIntrusionDetectionPage: React.FC = () => {
         </div>
       ) : (
         /* Batch Tab */
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-6 space-y-6">
+        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-6">
           <form onSubmit={handleBatchAnalyze} className="max-w-xl mx-auto text-center space-y-4">
-            <div className="border-2 border-dashed border-slate-700 hover:border-blue-500 rounded-xl p-8 transition cursor-pointer">
-              <Upload className="w-10 h-10 mx-auto text-slate-400 mb-3" />
-              <p className="text-sm font-medium text-slate-200">Upload Campus Traffic Capture (.CSV)</p>
+            <div className="border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-xl p-8 transition cursor-pointer">
+              <Upload className="w-10 h-10 mx-auto text-slate-600 mb-3" />
+              <p className="text-sm font-medium text-slate-800">Upload Campus Traffic Capture (.CSV)</p>
               <p className="text-xs text-slate-500 mt-1">Conforms to UNSW-NB15 / CIC-IDS2017 flow feature schema</p>
               <input
                 type="file"
                 accept=".csv"
                 onChange={(e) => setBatchFile(e.target.files ? e.target.files[0] : null)}
-                className="mt-4 text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-500 cursor-pointer"
+                className="mt-4 text-xs text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-500 cursor-pointer"
               />
             </div>
             <button
@@ -333,24 +333,24 @@ export const NetworkIntrusionDetectionPage: React.FC = () => {
           </form>
 
           {batchResult && (
-            <div className="space-y-4 pt-6 border-t border-slate-800">
-              <h3 className="text-sm font-semibold text-white">Batch Analysis Summary</h3>
+            <div className="space-y-4 pt-6 border-t border-slate-200">
+              <h3 className="text-sm font-semibold text-slate-900">Batch Analysis Summary</h3>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
-                <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg">
-                  <span className="text-slate-400">Total Records:</span>
-                  <p className="text-lg font-bold text-white mt-1">{batchResult.total_records}</p>
+                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                  <span className="text-slate-600">Total Records:</span>
+                  <p className="text-lg font-bold text-slate-900 mt-1">{batchResult.total_records}</p>
                 </div>
-                <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg">
-                  <span className="text-emerald-400">Normal Flows:</span>
-                  <p className="text-lg font-bold text-emerald-400 mt-1">{batchResult.normal_count}</p>
+                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                  <span className="text-emerald-700">Normal Flows:</span>
+                  <p className="text-lg font-bold text-emerald-700 mt-1">{batchResult.normal_count}</p>
                 </div>
-                <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg">
-                  <span className="text-rose-400">Threats Flagged:</span>
-                  <p className="text-lg font-bold text-rose-400 mt-1">{batchResult.malicious_count}</p>
+                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                  <span className="text-rose-700">Threats Flagged:</span>
+                  <p className="text-lg font-bold text-rose-700 mt-1">{batchResult.malicious_count}</p>
                 </div>
-                <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg">
-                  <span className="text-blue-400">Avg Latency:</span>
-                  <p className="text-lg font-bold text-blue-400 mt-1">{batchResult.avg_latency_ms} ms</p>
+                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                  <span className="text-blue-700">Avg Latency:</span>
+                  <p className="text-lg font-bold text-blue-700 mt-1">{batchResult.avg_latency_ms} ms</p>
                 </div>
               </div>
             </div>

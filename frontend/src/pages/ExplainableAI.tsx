@@ -68,11 +68,11 @@ export const ExplainableAIPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-blue-400" />
+          <h2 className="text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
+            <HelpCircle className="w-5 h-5 text-blue-700" />
             Explainable Artificial Intelligence (XAI) Engine
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600">
             Interpretability and decision transparency for machine learning models using SHAP and LIME
           </p>
         </div>
@@ -81,7 +81,7 @@ export const ExplainableAIPage: React.FC = () => {
           <select
             value={selectedPreset}
             onChange={(e) => setSelectedPreset(e.target.value)}
-            className="bg-slate-900 border border-slate-800 text-xs text-slate-300 rounded-lg px-3 py-2 focus:outline-none"
+            className="bg-slate-50 border border-slate-200 text-xs text-slate-700 rounded-lg px-3 py-2 focus:outline-none"
           >
             <option value="dos">Scenario 1: DoS SYN Flood</option>
             <option value="portscan">Scenario 2: Nmap Port Scan</option>
@@ -106,14 +106,14 @@ export const ExplainableAIPage: React.FC = () => {
       {/* Rationale & Global Overview */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* SHAP Card */}
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-            <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-rose-400" />
+        <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+            <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+              <Cpu className="w-4 h-4 text-rose-700" />
               SHAP Local Feature Attribution (TreeExplainer)
             </h3>
             {shapResult && (
-              <span className="text-[10px] font-mono bg-blue-500/10 text-blue-400 px-2 py-0.5 rounded border border-blue-500/20">
+              <span className="text-[10px] font-mono bg-blue-50 text-blue-700 px-2 py-0.5 rounded border border-blue-500/20">
                 Model: {shapResult.model_name}
               </span>
             )}
@@ -121,13 +121,13 @@ export const ExplainableAIPage: React.FC = () => {
 
           {shapResult ? (
             <div className="space-y-4">
-              <div className="p-3 bg-slate-900/80 rounded-lg border border-slate-800 text-xs font-mono">
-                <span className="text-slate-400 font-semibold block mb-1">Human-Readable Security Rationale:</span>
-                <p className="text-slate-200 leading-relaxed font-sans">{shapResult.summary_text}</p>
+              <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs font-mono">
+                <span className="text-slate-600 font-semibold block mb-1">Human-Readable Security Rationale:</span>
+                <p className="text-slate-800 leading-relaxed font-sans">{shapResult.summary_text}</p>
               </div>
 
               {shapResult.graph_base64 && (
-                <div className="bg-slate-900/50 p-3 rounded-lg border border-slate-800 text-center">
+                <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 text-center">
                   <img
                     src={`data:image/png;base64,${shapResult.graph_base64}`}
                     alt="SHAP Local Attribution"
@@ -138,12 +138,12 @@ export const ExplainableAIPage: React.FC = () => {
               )}
 
               <div className="space-y-2">
-                <span className="text-xs font-semibold text-slate-300">Feature Weights Breakdown:</span>
+                <span className="text-xs font-semibold text-slate-700">Feature Weights Breakdown:</span>
                 <div className="space-y-1.5 max-h-48 overflow-y-auto">
                   {shapResult.feature_contributions.map((fc) => (
-                    <div key={fc.feature} className="p-2 bg-slate-900/60 rounded border border-slate-800 text-[11px] font-mono flex items-center justify-between">
-                      <span className="text-slate-300 font-semibold">{fc.feature} = {fc.value}</span>
-                      <span className={`font-bold ${fc.contribution > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
+                    <div key={fc.feature} className="p-2 bg-slate-50 rounded border border-slate-200 text-[11px] font-mono flex items-center justify-between">
+                      <span className="text-slate-700 font-semibold">{fc.feature} = {fc.value}</span>
+                      <span className={`font-bold ${fc.contribution > 0 ? 'text-rose-700' : 'text-emerald-700'}`}>
                         {fc.contribution > 0 ? '+' : ''}{fc.contribution.toFixed(4)}
                       </span>
                     </div>
@@ -159,14 +159,14 @@ export const ExplainableAIPage: React.FC = () => {
         </div>
 
         {/* LIME Card */}
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-            <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-              <HelpCircle className="w-4 h-4 text-amber-400" />
+        <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+            <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+              <HelpCircle className="w-4 h-4 text-amber-700" />
               LIME Local Surrogate Model (Tabular Explainer)
             </h3>
             {limeResult && (
-              <span className="text-[10px] font-mono bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded border border-amber-500/20">
+              <span className="text-[10px] font-mono bg-amber-50 text-amber-700 px-2 py-0.5 rounded border border-amber-500/20">
                 Surrogate Probability: {(limeResult.probability * 100).toFixed(1)}%
               </span>
             )}
@@ -174,13 +174,13 @@ export const ExplainableAIPage: React.FC = () => {
 
           {limeResult ? (
             <div className="space-y-4">
-              <div className="p-3 bg-slate-900/80 rounded-lg border border-slate-800 text-xs font-mono">
-                <span className="text-slate-400 font-semibold block mb-1">Local Surrogate Linear Model Explanation:</span>
-                <p className="text-slate-200 leading-relaxed font-sans">{limeResult.explanation_text}</p>
+              <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs font-mono">
+                <span className="text-slate-600 font-semibold block mb-1">Local Surrogate Linear Model Explanation:</span>
+                <p className="text-slate-800 leading-relaxed font-sans">{limeResult.explanation_text}</p>
               </div>
 
               {limeResult.graph_base64 && (
-                <div className="bg-slate-900/50 p-3 rounded-lg border border-slate-800 text-center">
+                <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 text-center">
                   <img
                     src={`data:image/png;base64,${limeResult.graph_base64}`}
                     alt="LIME Rule Weights"
@@ -191,12 +191,12 @@ export const ExplainableAIPage: React.FC = () => {
               )}
 
               <div className="space-y-2">
-                <span className="text-xs font-semibold text-slate-300">Dominant Decision Rules:</span>
+                <span className="text-xs font-semibold text-slate-700">Dominant Decision Rules:</span>
                 <div className="space-y-1.5 max-h-48 overflow-y-auto">
                   {limeResult.rules.map((rule, idx) => (
-                    <div key={idx} className="p-2 bg-slate-900/60 rounded border border-slate-800 text-[11px] font-mono flex items-center justify-between">
-                      <span className="text-slate-300">{rule.rule}</span>
-                      <span className={`font-bold ${rule.weight > 0 ? 'text-amber-400' : 'text-blue-400'}`}>
+                    <div key={idx} className="p-2 bg-slate-50 rounded border border-slate-200 text-[11px] font-mono flex items-center justify-between">
+                      <span className="text-slate-700">{rule.rule}</span>
+                      <span className={`font-bold ${rule.weight > 0 ? 'text-amber-700' : 'text-blue-700'}`}>
                         {rule.weight > 0 ? '+' : ''}{rule.weight.toFixed(4)}
                       </span>
                     </div>

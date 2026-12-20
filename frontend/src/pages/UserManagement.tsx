@@ -64,11 +64,11 @@ export const UserManagementPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-            <Shield className="w-5 h-5 text-blue-400" />
+          <h2 className="text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
+            <Shield className="w-5 h-5 text-blue-700" />
             User Management & Role-Based Access Control (RBAC)
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600">
             Administer institutional user privileges across Super Administrator, Security Administrator, Faculty, and Student roles
           </p>
         </div>
@@ -83,10 +83,10 @@ export const UserManagementPage: React.FC = () => {
       </div>
 
       {/* Users Table */}
-      <div className="bg-[#0f172a] border border-slate-800 rounded-xl overflow-hidden">
+      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-mono">
-            <thead className="bg-slate-900 text-slate-400 border-b border-slate-800">
+            <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
               <tr>
                 <th className="py-3 px-4">User ID</th>
                 <th className="py-3 px-4">Full Name</th>
@@ -98,38 +98,38 @@ export const UserManagementPage: React.FC = () => {
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-slate-200">
               {users.map((u) => (
-                <tr key={u.id} className="hover:bg-slate-900/60 transition">
-                  <td className="py-3 px-4 text-slate-400">#{u.id}</td>
-                  <td className="py-3 px-4 font-bold text-white font-sans">{u.full_name}</td>
-                  <td className="py-3 px-4 text-blue-400">{u.username}</td>
+                <tr key={u.id} className="hover:bg-slate-50 transition">
+                  <td className="py-3 px-4 text-slate-600">#{u.id}</td>
+                  <td className="py-3 px-4 font-bold text-slate-900 font-sans">{u.full_name}</td>
+                  <td className="py-3 px-4 text-blue-700">{u.username}</td>
                   <td className="py-3 px-4">
                     <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                      u.role === 'Super Administrator' ? 'bg-purple-500/20 text-purple-400' :
-                      u.role === 'Security Administrator' ? 'bg-rose-500/20 text-rose-400' :
-                      u.role === 'Faculty' ? 'bg-amber-500/20 text-amber-400' :
-                      'bg-slate-800 text-slate-300'
+                      u.role === 'Super Administrator' ? 'bg-purple-500/20 text-purple-700' :
+                      u.role === 'Security Administrator' ? 'bg-rose-100 text-rose-700' :
+                      u.role === 'Faculty' ? 'bg-amber-100 text-amber-700' :
+                      'bg-slate-100 text-slate-700'
                     }`}>
                       {u.role}
                     </span>
                   </td>
-                  <td className="py-3 px-4 text-slate-300 font-sans">{u.department}</td>
+                  <td className="py-3 px-4 text-slate-700 font-sans">{u.department}</td>
                   <td className="py-3 px-4">
                     {u.is_locked ? (
-                      <span className="text-rose-400 font-bold bg-rose-500/10 px-2 py-0.5 rounded">LOCKED</span>
+                      <span className="text-rose-700 font-bold bg-rose-50 px-2 py-0.5 rounded">LOCKED</span>
                     ) : (
-                      <span className="text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">ACTIVE</span>
+                      <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">ACTIVE</span>
                     )}
                   </td>
-                  <td className="py-3 px-4 text-slate-400">
+                  <td className="py-3 px-4 text-slate-600">
                     {u.last_login ? new Date(u.last_login).toLocaleString() : 'Never'}
                   </td>
                   <td className="py-3 px-4 text-right">
                     <button
                       onClick={() => handleToggleLock(u)}
                       className={`p-1.5 rounded transition ${
-                        u.is_locked ? 'text-emerald-400 hover:bg-emerald-500/10' : 'text-amber-400 hover:bg-amber-500/10'
+                        u.is_locked ? 'text-emerald-700 hover:bg-emerald-50' : 'text-amber-700 hover:bg-amber-50'
                       }`}
                       title={u.is_locked ? 'Unlock Account' : 'Lock Account'}
                     >
@@ -146,63 +146,63 @@ export const UserManagementPage: React.FC = () => {
       {/* Create Modal */}
       {showCreateModal && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
-          <div className="bg-[#0f172a] border border-slate-800 rounded-xl max-w-md w-full p-6 space-y-4 text-xs font-mono">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h3 className="font-bold text-sm text-white font-sans">Create Institutional User</h3>
-              <button onClick={() => setShowCreateModal(false)} className="text-slate-400 hover:text-white">✕</button>
+          <div className="bg-white border border-slate-200 rounded-xl max-w-md w-full p-6 space-y-4 text-xs font-mono">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+              <h3 className="font-bold text-sm text-slate-900 font-sans">Create Institutional User</h3>
+              <button onClick={() => setShowCreateModal(false)} className="text-slate-600 hover:text-slate-900">✕</button>
             </div>
 
             <form onSubmit={handleCreateUser} className="space-y-3">
               <div>
-                <label className="text-slate-400">Full Name</label>
+                <label className="text-slate-600">Full Name</label>
                 <input
                   type="text"
                   value={newUser.full_name}
                   onChange={(e) => setNewUser({ ...newUser, full_name: e.target.value })}
-                  className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                  className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   required
                 />
               </div>
 
               <div>
-                <label className="text-slate-400">Username</label>
+                <label className="text-slate-600">Username</label>
                 <input
                   type="text"
                   value={newUser.username}
                   onChange={(e) => setNewUser({ ...newUser, username: e.target.value })}
-                  className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                  className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   required
                 />
               </div>
 
               <div>
-                <label className="text-slate-400">Institutional Email</label>
+                <label className="text-slate-600">Institutional Email</label>
                 <input
                   type="email"
                   value={newUser.email}
                   onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
-                  className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                  className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   required
                 />
               </div>
 
               <div>
-                <label className="text-slate-400">Initial Password</label>
+                <label className="text-slate-600">Initial Password</label>
                 <input
                   type="password"
                   value={newUser.password}
                   onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
-                  className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                  className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   required
                 />
               </div>
 
               <div>
-                <label className="text-slate-400">Assigned RBAC Role</label>
+                <label className="text-slate-600">Assigned RBAC Role</label>
                 <select
                   value={newUser.role}
                   onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
-                  className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                  className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                 >
                   <option value="Student">Student</option>
                   <option value="Faculty">Faculty</option>
@@ -212,20 +212,20 @@ export const UserManagementPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-slate-400">Department</label>
+                <label className="text-slate-600">Department</label>
                 <input
                   type="text"
                   value={newUser.department}
                   onChange={(e) => setNewUser({ ...newUser, department: e.target.value })}
-                  className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                  className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                 />
               </div>
 
-              <div className="pt-3 border-t border-slate-800 flex justify-end gap-2">
+              <div className="pt-3 border-t border-slate-200 flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(false)}
-                  className="bg-slate-800 text-slate-300 px-4 py-2 rounded text-xs"
+                  className="bg-slate-100 text-slate-700 px-4 py-2 rounded text-xs"
                 >
                   Cancel
                 </button>

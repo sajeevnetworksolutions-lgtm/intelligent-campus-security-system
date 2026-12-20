@@ -85,33 +85,33 @@ export const MLModelTrainingPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-          <Sliders className="w-5 h-5 text-blue-400" />
+        <h2 className="text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
+          <Sliders className="w-5 h-5 text-blue-700" />
           Machine Learning Model Training & Experimentation
         </h2>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-600">
           Train, tune, and empirically evaluate multi-class and anomaly detection models with zero data leakage
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Training Configuration Panel */}
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5 space-y-4">
-          <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-            <Cpu className="w-4 h-4 text-blue-400" />
+        <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+          <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+            <Cpu className="w-4 h-4 text-blue-700" />
             Training Configuration
           </h3>
 
           <form onSubmit={handleTrain} className="space-y-3 text-xs font-mono">
             <div>
-              <label className="text-slate-400">Algorithm</label>
+              <label className="text-slate-600">Algorithm</label>
               <select
                 value={selectedAlgo}
                 onChange={(e) => {
                   setSelectedAlgo(e.target.value);
                   setModelName(`${e.target.value} IDS`);
                 }}
-                className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
               >
                 <option value="RandomForest">Random Forest (Ensemble)</option>
                 <option value="DecisionTree">Decision Tree (CART)</option>
@@ -122,22 +122,22 @@ export const MLModelTrainingPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="text-slate-400">Model Name Identifier</label>
+              <label className="text-slate-600">Model Name Identifier</label>
               <input
                 type="text"
                 value={modelName}
                 onChange={(e) => setModelName(e.target.value)}
-                className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                 required
               />
             </div>
 
             <div>
-              <label className="text-slate-400">Training Dataset</label>
+              <label className="text-slate-600">Training Dataset</label>
               <select
                 value={datasetId}
                 onChange={(e) => setDatasetId(parseInt(e.target.value))}
-                className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
               >
                 {datasets.map((ds) => (
                   <option key={ds.id} value={ds.id}>{ds.name} ({ds.row_count} rows)</option>
@@ -147,7 +147,7 @@ export const MLModelTrainingPage: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-slate-400">Test Split Ratio</label>
+                <label className="text-slate-600">Test Split Ratio</label>
                 <input
                   type="number"
                   step="0.05"
@@ -155,29 +155,29 @@ export const MLModelTrainingPage: React.FC = () => {
                   max="0.4"
                   value={testSize}
                   onChange={(e) => setTestSize(parseFloat(e.target.value))}
-                  className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                  className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                 />
               </div>
 
               {selectedAlgo === 'IsolationForest' ? (
                 <div>
-                  <label className="text-slate-400">Contamination</label>
+                  <label className="text-slate-600">Contamination</label>
                   <input
                     type="number"
                     step="0.05"
                     value={contamination}
                     onChange={(e) => setContamination(parseFloat(e.target.value))}
-                    className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                    className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   />
                 </div>
               ) : (
                 <div>
-                  <label className="text-slate-400">Max Depth</label>
+                  <label className="text-slate-600">Max Depth</label>
                   <input
                     type="number"
                     value={maxDepth}
                     onChange={(e) => setMaxDepth(parseInt(e.target.value))}
-                    className="w-full mt-1 bg-slate-900 border border-slate-800 rounded p-2 text-white"
+                    className="w-full mt-1 bg-slate-50 border border-slate-200 rounded p-2 text-slate-900"
                   />
                 </div>
               )}
@@ -205,24 +205,24 @@ export const MLModelTrainingPage: React.FC = () => {
 
         {/* Trained Models & Research Metrics */}
         <div className="lg:col-span-2 space-y-4">
-          <h3 className="text-sm font-semibold text-white">Trained Model Registry ({models.length})</h3>
+          <h3 className="text-sm font-semibold text-slate-900">Trained Model Registry ({models.length})</h3>
           <div className="space-y-3">
             {models.map((m) => (
               <div
                 key={m.id}
-                className={`bg-[#0f172a] border rounded-xl p-4 transition ${
-                  m.is_active ? 'border-emerald-500/40 soc-glow' : 'border-slate-800'
+                className={`bg-white border rounded-xl p-4 transition ${
+                  m.is_active ? 'border-emerald-500/40 soc-glow' : 'border-slate-200'
                 }`}
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
                   <div>
                     <div className="flex items-center space-x-2">
-                      <h4 className="font-bold text-sm text-white">{m.name}</h4>
-                      <span className="text-[10px] text-blue-400 font-mono bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">
+                      <h4 className="font-bold text-sm text-slate-900">{m.name}</h4>
+                      <span className="text-[10px] text-blue-700 font-mono bg-blue-50 px-2 py-0.5 rounded border border-blue-500/20">
                         {m.algorithm}
                       </span>
                       {m.is_active && (
-                        <span className="text-[10px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30 flex items-center gap-1">
+                        <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-500/30 flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" /> ACTIVE IN PRODUCTION
                         </span>
                       )}
@@ -233,7 +233,7 @@ export const MLModelTrainingPage: React.FC = () => {
                   {!m.is_active && (
                     <button
                       onClick={() => handleActivate(m.id)}
-                      className="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg font-mono transition"
+                      className="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs px-3 py-1.5 rounded-lg font-mono transition"
                     >
                       Activate for IDS
                     </button>
@@ -242,29 +242,29 @@ export const MLModelTrainingPage: React.FC = () => {
 
                 {/* Metrics Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 mt-3 text-center text-xs font-mono">
-                  <div className="bg-slate-900/80 p-2 rounded border border-slate-800">
-                    <span className="text-[10px] text-slate-400">Accuracy</span>
-                    <p className="font-bold text-emerald-400 mt-0.5">{(m.accuracy * 100).toFixed(2)}%</p>
+                  <div className="bg-slate-50 p-2 rounded border border-slate-200">
+                    <span className="text-[10px] text-slate-600">Accuracy</span>
+                    <p className="font-bold text-emerald-700 mt-0.5">{(m.accuracy * 100).toFixed(2)}%</p>
                   </div>
-                  <div className="bg-slate-900/80 p-2 rounded border border-slate-800">
-                    <span className="text-[10px] text-slate-400">Precision</span>
-                    <p className="font-bold text-white mt-0.5">{(m.precision * 100).toFixed(2)}%</p>
+                  <div className="bg-slate-50 p-2 rounded border border-slate-200">
+                    <span className="text-[10px] text-slate-600">Precision</span>
+                    <p className="font-bold text-slate-900 mt-0.5">{(m.precision * 100).toFixed(2)}%</p>
                   </div>
-                  <div className="bg-slate-900/80 p-2 rounded border border-slate-800">
-                    <span className="text-[10px] text-slate-400">Recall</span>
-                    <p className="font-bold text-white mt-0.5">{(m.recall * 100).toFixed(2)}%</p>
+                  <div className="bg-slate-50 p-2 rounded border border-slate-200">
+                    <span className="text-[10px] text-slate-600">Recall</span>
+                    <p className="font-bold text-slate-900 mt-0.5">{(m.recall * 100).toFixed(2)}%</p>
                   </div>
-                  <div className="bg-slate-900/80 p-2 rounded border border-slate-800">
-                    <span className="text-[10px] text-slate-400">F1-Score</span>
-                    <p className="font-bold text-blue-400 mt-0.5">{(m.f1_score * 100).toFixed(2)}%</p>
+                  <div className="bg-slate-50 p-2 rounded border border-slate-200">
+                    <span className="text-[10px] text-slate-600">F1-Score</span>
+                    <p className="font-bold text-blue-700 mt-0.5">{(m.f1_score * 100).toFixed(2)}%</p>
                   </div>
-                  <div className="bg-slate-900/80 p-2 rounded border border-slate-800">
-                    <span className="text-[10px] text-slate-400">FPR</span>
-                    <p className="font-bold text-rose-400 mt-0.5">{(m.false_positive_rate * 100).toFixed(2)}%</p>
+                  <div className="bg-slate-50 p-2 rounded border border-slate-200">
+                    <span className="text-[10px] text-slate-600">FPR</span>
+                    <p className="font-bold text-rose-700 mt-0.5">{(m.false_positive_rate * 100).toFixed(2)}%</p>
                   </div>
-                  <div className="bg-slate-900/80 p-2 rounded border border-slate-800">
-                    <span className="text-[10px] text-slate-400">Latency</span>
-                    <p className="font-bold text-amber-400 mt-0.5">{m.detection_time_ms.toFixed(4)} ms</p>
+                  <div className="bg-slate-50 p-2 rounded border border-slate-200">
+                    <span className="text-[10px] text-slate-600">Latency</span>
+                    <p className="font-bold text-amber-700 mt-0.5">{m.detection_time_ms.toFixed(4)} ms</p>
                   </div>
                 </div>
               </div>
