@@ -5,7 +5,7 @@ services:
       dockerfile: docker/Dockerfile.backend
     container_name: campus_security_backend
     ports:
-      - "8000:8000"
+      - "8001:8000"
     environment:
       - DATABASE_URL=${DATABASE_URL:-sqlite:////app/data/campus_security.db}
       - SECRET_KEY=${SECRET_KEY:-change-this-secret-in-production}
