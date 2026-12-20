@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   backend:
     build:
@@ -9,21 +7,32 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=sqlite:///./campus_security.db
-      - SECRET_KEY=campus-cybersecurity-secret-key-mtech-2026-ssit-secure-token
+      - DATABASE_URL=${DATABASE_URL:-sqlite:////app/data/campus_security.db}
+      - SECRET_KEY=${SECRET_KEY:-change-this-secret-in-production}
     volumes:
+      - backend_data:/app/data
       - ./datasets:/app/datasets
       - ./results:/app/results
       - ./ml_models:/app/ml_models
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
     restart: unless-stopped
 
   frontend:
     build:
-      context: ./frontend
-      dockerfile: ../docker/Dockerfile.frontend
+      context: .
+      dockerfile: docker/Dockerfile.frontend
     container_name: campus_security_frontend
     ports:
       - "5173:80"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
     restart: unless-stopped
+
+volumes:
+  backend_data:

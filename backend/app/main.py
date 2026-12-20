@@ -225,3 +225,19 @@ def root():
         "docs_url": "/docs",
         "api_version": "v1"
     }
+
+@app.get("/health")
+def health_check():
+    """Lightweight liveness and database connectivity check."""
+    from sqlalchemy import text
+    db_status = "ok"
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+    except Exception as exc:
+        db_status = f"error: {type(exc).__name__}"
+    return {
+        "status": "healthy" if db_status == "ok" else "degraded",
+        "database": db_status,
+        "timestamp": datetime.now(timezone.utc).isoformat()
+    }
