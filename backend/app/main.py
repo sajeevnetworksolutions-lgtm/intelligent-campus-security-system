@@ -15,6 +15,7 @@ from app.database.session import engine, Base, SessionLocal
 from app.core.security import get_password_hash
 from app.models.user import User, Role
 from app.models.dataset import DatasetRecord
+from app.models.model import TrainedModel, ModelMetric, ExperimentRun
 from app.models.security import SecurityEvent, Alert, Incident, LoginEvent, SystemSetting
 
 # Import all API routers
@@ -218,8 +219,109 @@ def startup_db_seed():
             ))
             db.commit()
 
+        # 7. Idempotently register pre-trained ML models, metrics & verified experiments
+        seed_pretrained_models_and_experiments(db)
+
     finally:
         db.close()
+
+def seed_pretrained_models_and_experiments(db):
+    """Idempotently register existing .joblib artifacts and genuine experiment records."""
+    manifest_path = os.path.join(settings.MODELS_DIR, "metadata", "verified_seed_manifest.json")
+    if not os.path.exists(manifest_path):
+        return
+
+    with open(manifest_path, "r", encoding="utf-8") as f:
+        manifest = json.load(f)
+
+    benchmark_ds = db.query(DatasetRecord).filter(DatasetRecord.name == "CIC/UNSW Campus Benchmark").first()
+    if not benchmark_ds:
+        benchmark_ds = db.query(DatasetRecord).first()
+
+    if benchmark_ds:
+        has_active_model = db.query(TrainedModel).filter(TrainedModel.is_active == True).first() is not None
+        created_any = False
+
+        for entry in manifest.get("models", []):
+            model_path = os.path.join(settings.TRAINED_MODELS_DIR, entry["model_filename"])
+            if not os.path.exists(model_path):
+                continue
+            scaler_path = (
+                os.path.join(settings.TRAINED_MODELS_DIR, entry["scaler_filename"])
+                if entry.get("scaler_filename")
+                else None
+            )
+            if scaler_path and not os.path.exists(scaler_path):
+                scaler_path = None
+
+            model_row = db.query(TrainedModel).filter(TrainedModel.name == entry["name"]).first()
+            if not model_row:
+                model_row = TrainedModel(
+                    name=entry["name"],
+                    algorithm=entry["algorithm"],
+                    dataset_id=benchmark_ds.id,
+                    model_path=model_path,
+                    scaler_path=scaler_path,
+                    encoder_path=None,
+                    feature_names=json.dumps(entry["feature_names"]),
+                    target_names=json.dumps(entry["target_names"]),
+                    hyperparameters=json.dumps(entry.get("hyperparameters", {})),
+                    accuracy=entry["accuracy"],
+                    precision=entry["precision"],
+                    recall=entry["recall"],
+                    f1_score=entry["f1_score"],
+                    false_positive_rate=entry["false_positive_rate"],
+                    detection_time_ms=entry["detection_time_ms"],
+                    training_duration_sec=entry.get("training_duration_sec", 0.0),
+                    is_active=(not has_active_model and bool(entry.get("is_active", False))),
+                )
+                db.add(model_row)
+                db.flush()
+                created_any = True
+                if model_row.is_active:
+                    has_active_model = True
+
+            metric_data = entry.get("metrics")
+            if metric_data and not db.query(ModelMetric).filter(ModelMetric.model_id == model_row.id).first():
+                db.add(ModelMetric(
+                    model_id=model_row.id,
+                    confusion_matrix_json=json.dumps(metric_data["confusion_matrix"]),
+                    classification_report_json=json.dumps(metric_data["classification_report"]),
+                    roc_curve_json=json.dumps(metric_data["roc_curve"]) if metric_data.get("roc_curve") else None,
+                    pr_curve_json=json.dumps(metric_data["pr_curve"]) if metric_data.get("pr_curve") else None,
+                    feature_importance_json=json.dumps(metric_data["feature_importance"]) if metric_data.get("feature_importance") else None,
+                    per_class_metrics_json=json.dumps(metric_data["per_class_metrics"]),
+                ))
+                created_any = True
+
+        # Ensure at least one model is active if models exist
+        if not has_active_model:
+            fallback_model = db.query(TrainedModel).order_by(TrainedModel.id.asc()).first()
+            if fallback_model:
+                fallback_model.is_active = True
+                created_any = True
+
+        if created_any:
+            db.commit()
+
+    exp_created = False
+    for exp in manifest.get("experiment_runs", []):
+        if not db.query(ExperimentRun).filter(ExperimentRun.experiment_code == exp["experiment_code"]).first():
+            db.add(ExperimentRun(
+                experiment_code=exp["experiment_code"],
+                title=exp["title"],
+                description=exp.get("description"),
+                dataset_name=exp.get("dataset_name"),
+                algorithm=exp.get("algorithm"),
+                parameters_json=json.dumps(exp.get("parameters", {})),
+                results_json=json.dumps(exp.get("results", {})),
+                execution_time_sec=exp.get("execution_time_sec", 0.0),
+                status=exp.get("status", "COMPLETED"),
+            ))
+            exp_created = True
+
+    if exp_created:
+        db.commit()
 
 @app.get("/")
 def root():

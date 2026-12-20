@@ -1,0 +1,1717 @@
+{
+  "schema_version": 1,
+  "source": "Exported verbatim from verified benchmark evaluation runs (no fabricated metrics).",
+  "models": [
+    {
+      "name": "Random Forest IDS",
+      "algorithm": "RandomForest",
+      "model_filename": "random_forest_classifier_(ids).joblib",
+      "scaler_filename": "random_forest_classifier_(ids)_preprocessor.joblib",
+      "feature_names": [
+        "dur",
+        "proto",
+        "service",
+        "spkts",
+        "dpkts",
+        "sbytes",
+        "dbytes",
+        "rate",
+        "sttl",
+        "dttl",
+        "sload",
+        "dload",
+        "sloss",
+        "dloss",
+        "sjit",
+        "djit",
+        "swin",
+        "dwin",
+        "tcprtt",
+        "synack",
+        "ackdat",
+        "smean",
+        "dmean",
+        "ct_srv_src",
+        "ct_state_ttl",
+        "ct_dst_ltm",
+        "ct_src_dport_ltm",
+        "ct_dst_sport_ltm",
+        "ct_dst_src_ltm"
+      ],
+      "target_names": [
+        "Botnet",
+        "BruteForce",
+        "DoS",
+        "Infiltration",
+        "Normal",
+        "PortScan",
+        "WebAttack"
+      ],
+      "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": 15
+      },
+      "accuracy": 0.9984,
+      "precision": 0.9984,
+      "recall": 0.9984,
+      "f1_score": 0.9984,
+      "false_positive_rate": 0.0009,
+      "detection_time_ms": 0.0325,
+      "training_duration_sec": 1.373,
+      "is_active": true,
+      "metrics": {
+        "confusion_matrix": [
+          [
+            179,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            265,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            441,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            69,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2276,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            360,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            154
+          ]
+        ],
+        "classification_report": {
+          "Botnet": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 179.0
+          },
+          "BruteForce": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 265.0
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 441.0
+          },
+          "Infiltration": {
+            "precision": 1.0,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.9787234042553191,
+            "support": 72.0
+          },
+          "Normal": {
+            "precision": 0.9982456140350877,
+            "recall": 0.9991220368744512,
+            "f1-score": 0.998683633172444,
+            "support": 2278.0
+          },
+          "PortScan": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 360.0
+          },
+          "WebAttack": {
+            "precision": 0.9871794871794872,
+            "recall": 0.9935483870967742,
+            "f1-score": 0.9903536977491961,
+            "support": 155.0
+          },
+          "accuracy": 0.9984,
+          "macro avg": {
+            "precision": 0.9979178716020821,
+            "recall": 0.9930005367577941,
+            "f1-score": 0.9953943907395656,
+            "support": 3750.0
+          },
+          "weighted avg": {
+            "precision": 0.9984043544759333,
+            "recall": 0.9984,
+            "f1-score": 0.9983931265664896,
+            "support": 3750.0
+          }
+        },
+        "roc_curve": null,
+        "pr_curve": null,
+        "feature_importance": {
+          "ct_srv_src": 0.0912,
+          "ct_dst_ltm": 0.0824,
+          "dbytes": 0.0676,
+          "synack": 0.0646,
+          "tcprtt": 0.0572,
+          "ct_dst_src_ltm": 0.0545,
+          "dmean": 0.0534,
+          "ct_src_dport_ltm": 0.0532,
+          "ackdat": 0.0515,
+          "dpkts": 0.0493,
+          "spkts": 0.0477,
+          "ct_state_ttl": 0.0432,
+          "sbytes": 0.0416,
+          "djit": 0.0352,
+          "sloss": 0.0285
+        },
+        "per_class_metrics": {
+          "Botnet": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 179
+          },
+          "BruteForce": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 265
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 441
+          },
+          "Infiltration": {
+            "precision": 1.0,
+            "recall": 0.9583,
+            "f1_score": 0.9787,
+            "support": 72
+          },
+          "Normal": {
+            "precision": 0.9982,
+            "recall": 0.9991,
+            "f1_score": 0.9987,
+            "support": 2278
+          },
+          "PortScan": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 360
+          },
+          "WebAttack": {
+            "precision": 0.9872,
+            "recall": 0.9935,
+            "f1_score": 0.9904,
+            "support": 155
+          }
+        }
+      }
+    },
+    {
+      "name": "Decision Tree IDS",
+      "algorithm": "DecisionTree",
+      "model_filename": "decision_tree_classifier_(ids).joblib",
+      "scaler_filename": "decision_tree_classifier_(ids)_preprocessor.joblib",
+      "feature_names": [
+        "dur",
+        "proto",
+        "service",
+        "spkts",
+        "dpkts",
+        "sbytes",
+        "dbytes",
+        "rate",
+        "sttl",
+        "dttl",
+        "sload",
+        "dload",
+        "sloss",
+        "dloss",
+        "sjit",
+        "djit",
+        "swin",
+        "dwin",
+        "tcprtt",
+        "synack",
+        "ackdat",
+        "smean",
+        "dmean",
+        "ct_srv_src",
+        "ct_state_ttl",
+        "ct_dst_ltm",
+        "ct_src_dport_ltm",
+        "ct_dst_sport_ltm",
+        "ct_dst_src_ltm"
+      ],
+      "target_names": [
+        "Botnet",
+        "BruteForce",
+        "DoS",
+        "Infiltration",
+        "Normal",
+        "PortScan",
+        "WebAttack"
+      ],
+      "hyperparameters": {
+        "max_depth": 12,
+        "criterion": "gini"
+      },
+      "accuracy": 0.9904,
+      "precision": 0.9903,
+      "recall": 0.9904,
+      "f1_score": 0.9903,
+      "false_positive_rate": 0.0066,
+      "detection_time_ms": 0.0005,
+      "training_duration_sec": 0.234,
+      "is_active": false,
+      "metrics": {
+        "confusion_matrix": [
+          [
+            177,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            261,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            441,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            59,
+            12,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            0,
+            6,
+            2263,
+            2,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            360,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            153
+          ]
+        ],
+        "classification_report": {
+          "Botnet": {
+            "precision": 0.9943820224719101,
+            "recall": 0.9888268156424581,
+            "f1-score": 0.9915966386554622,
+            "support": 179.0
+          },
+          "BruteForce": {
+            "precision": 0.9849056603773585,
+            "recall": 0.9849056603773585,
+            "f1-score": 0.9849056603773585,
+            "support": 265.0
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 441.0
+          },
+          "Infiltration": {
+            "precision": 0.855072463768116,
+            "recall": 0.8194444444444444,
+            "f1-score": 0.8368794326241135,
+            "support": 72.0
+          },
+          "Normal": {
+            "precision": 0.9938515590689504,
+            "recall": 0.9934152765583846,
+            "f1-score": 0.9936333699231613,
+            "support": 2278.0
+          },
+          "PortScan": {
+            "precision": 0.994475138121547,
+            "recall": 1.0,
+            "f1-score": 0.997229916897507,
+            "support": 360.0
+          },
+          "WebAttack": {
+            "precision": 0.9683544303797469,
+            "recall": 0.9870967741935484,
+            "f1-score": 0.9776357827476039,
+            "support": 155.0
+          },
+          "accuracy": 0.9904,
+          "macro avg": {
+            "precision": 0.9701487534553754,
+            "recall": 0.9676698530308849,
+            "f1-score": 0.9688401144607438,
+            "support": 3750.0
+          },
+          "weighted avg": {
+            "precision": 0.9903091833081233,
+            "recall": 0.9904,
+            "f1-score": 0.9903424668165883,
+            "support": 3750.0
+          }
+        },
+        "roc_curve": null,
+        "pr_curve": null,
+        "feature_importance": {
+          "ct_srv_src": 0.3591,
+          "spkts": 0.1725,
+          "ct_state_ttl": 0.1535,
+          "synack": 0.1403,
+          "dpkts": 0.0439,
+          "sttl": 0.0376,
+          "ct_dst_sport_ltm": 0.0255,
+          "dmean": 0.0239,
+          "ct_dst_src_ltm": 0.0124,
+          "smean": 0.0116,
+          "dbytes": 0.006,
+          "dur": 0.0039,
+          "ct_dst_ltm": 0.0032,
+          "djit": 0.002,
+          "dttl": 0.002
+        },
+        "per_class_metrics": {
+          "Botnet": {
+            "precision": 0.9944,
+            "recall": 0.9888,
+            "f1_score": 0.9916,
+            "support": 179
+          },
+          "BruteForce": {
+            "precision": 0.9849,
+            "recall": 0.9849,
+            "f1_score": 0.9849,
+            "support": 265
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 441
+          },
+          "Infiltration": {
+            "precision": 0.8551,
+            "recall": 0.8194,
+            "f1_score": 0.8369,
+            "support": 72
+          },
+          "Normal": {
+            "precision": 0.9939,
+            "recall": 0.9934,
+            "f1_score": 0.9936,
+            "support": 2278
+          },
+          "PortScan": {
+            "precision": 0.9945,
+            "recall": 1.0,
+            "f1_score": 0.9972,
+            "support": 360
+          },
+          "WebAttack": {
+            "precision": 0.9684,
+            "recall": 0.9871,
+            "f1_score": 0.9776,
+            "support": 155
+          }
+        }
+      }
+    },
+    {
+      "name": "Support Vector Classifier (IDS)",
+      "algorithm": "SVM",
+      "model_filename": "support_vector_machine_(ids).joblib",
+      "scaler_filename": "support_vector_machine_(ids)_preprocessor.joblib",
+      "feature_names": [
+        "dur",
+        "proto",
+        "service",
+        "spkts",
+        "dpkts",
+        "sbytes",
+        "dbytes",
+        "rate",
+        "sttl",
+        "dttl",
+        "sload",
+        "dload",
+        "sloss",
+        "dloss",
+        "sjit",
+        "djit",
+        "swin",
+        "dwin",
+        "tcprtt",
+        "synack",
+        "ackdat",
+        "smean",
+        "dmean",
+        "ct_srv_src",
+        "ct_state_ttl",
+        "ct_dst_ltm",
+        "ct_src_dport_ltm",
+        "ct_dst_sport_ltm",
+        "ct_dst_src_ltm"
+      ],
+      "target_names": [
+        "Botnet",
+        "BruteForce",
+        "DoS",
+        "Infiltration",
+        "Normal",
+        "PortScan",
+        "WebAttack"
+      ],
+      "hyperparameters": {
+        "kernel": "rbf",
+        "C": 1.0
+      },
+      "accuracy": 0.9955,
+      "precision": 0.9957,
+      "recall": 0.9955,
+      "f1_score": 0.9955,
+      "false_positive_rate": 0.0048,
+      "detection_time_ms": 0.1605,
+      "training_duration_sec": 2.019,
+      "is_active": false,
+      "metrics": {
+        "confusion_matrix": [
+          [
+            179,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            265,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            441,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            66,
+            4,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2267,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            360,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            155
+          ]
+        ],
+        "classification_report": {
+          "Botnet": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 179.0
+          },
+          "BruteForce": {
+            "precision": 0.9962406015037594,
+            "recall": 1.0,
+            "f1-score": 0.9981167608286252,
+            "support": 265.0
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 441.0
+          },
+          "Infiltration": {
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.9565217391304348,
+            "support": 72.0
+          },
+          "Normal": {
+            "precision": 0.9982386613826508,
+            "recall": 0.995171202809482,
+            "f1-score": 0.9967025719938448,
+            "support": 2278.0
+          },
+          "PortScan": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 360.0
+          },
+          "WebAttack": {
+            "precision": 0.9281437125748503,
+            "recall": 1.0,
+            "f1-score": 0.9627329192546584,
+            "support": 155.0
+          },
+          "accuracy": 0.9954666666666667,
+          "macro avg": {
+            "precision": 0.9889461393516087,
+            "recall": 0.987405409925164,
+            "f1-score": 0.9877248558867947,
+            "support": 3750.0
+          },
+          "weighted avg": {
+            "precision": 0.9956943214606071,
+            "recall": 0.9954666666666667,
+            "f1-score": 0.9954886848862473,
+            "support": 3750.0
+          }
+        },
+        "roc_curve": null,
+        "pr_curve": null,
+        "feature_importance": {},
+        "per_class_metrics": {
+          "Botnet": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 179
+          },
+          "BruteForce": {
+            "precision": 0.9962,
+            "recall": 1.0,
+            "f1_score": 0.9981,
+            "support": 265
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 441
+          },
+          "Infiltration": {
+            "precision": 1.0,
+            "recall": 0.9167,
+            "f1_score": 0.9565,
+            "support": 72
+          },
+          "Normal": {
+            "precision": 0.9982,
+            "recall": 0.9952,
+            "f1_score": 0.9967,
+            "support": 2278
+          },
+          "PortScan": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 360
+          },
+          "WebAttack": {
+            "precision": 0.9281,
+            "recall": 1.0,
+            "f1_score": 0.9627,
+            "support": 155
+          }
+        }
+      }
+    },
+    {
+      "name": "Isolation Forest Anomaly Detector",
+      "algorithm": "IsolationForest",
+      "model_filename": "isolation_forest_anomaly_detector.joblib",
+      "scaler_filename": "isolation_forest_anomaly_detector_preprocessor.joblib",
+      "feature_names": [
+        "dur",
+        "proto",
+        "service",
+        "spkts",
+        "dpkts",
+        "sbytes",
+        "dbytes",
+        "rate",
+        "sttl",
+        "dttl",
+        "sload",
+        "dload",
+        "sloss",
+        "dloss",
+        "sjit",
+        "djit",
+        "swin",
+        "dwin",
+        "tcprtt",
+        "synack",
+        "ackdat",
+        "smean",
+        "dmean",
+        "ct_srv_src",
+        "ct_state_ttl",
+        "ct_dst_ltm",
+        "ct_src_dport_ltm",
+        "ct_dst_sport_ltm",
+        "ct_dst_src_ltm"
+      ],
+      "target_names": [
+        "Botnet",
+        "BruteForce",
+        "DoS",
+        "Infiltration",
+        "Normal",
+        "PortScan",
+        "WebAttack"
+      ],
+      "hyperparameters": {
+        "contamination": 0.35
+      },
+      "accuracy": 0.4459,
+      "precision": 0.5783,
+      "recall": 0.4459,
+      "f1_score": 0.4776,
+      "false_positive_rate": 0.3446,
+      "detection_time_ms": 0.0259,
+      "training_duration_sec": 0.857,
+      "is_active": false,
+      "metrics": {
+        "confusion_matrix": [
+          [
+            179,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            265,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            441,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            71,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            785,
+            0,
+            0,
+            0,
+            1493,
+            0,
+            0
+          ],
+          [
+            360,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            70,
+            0,
+            0,
+            0,
+            85,
+            0,
+            0
+          ]
+        ],
+        "classification_report": {
+          "Botnet": {
+            "precision": 0.08245048364808844,
+            "recall": 1.0,
+            "f1-score": 0.1523404255319149,
+            "support": 179.0
+          },
+          "BruteForce": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 265.0
+          },
+          "DoS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 441.0
+          },
+          "Infiltration": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 72.0
+          },
+          "Normal": {
+            "precision": 0.9455351488283724,
+            "recall": 0.6553994732221247,
+            "f1-score": 0.7741768213637542,
+            "support": 2278.0
+          },
+          "PortScan": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 360.0
+          },
+          "WebAttack": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 155.0
+          },
+          "accuracy": 0.4458666666666667,
+          "macro avg": {
+            "precision": 0.14685509035378014,
+            "recall": 0.2364856390317321,
+            "f1-score": 0.1323596066993813,
+            "support": 3750.0
+          },
+          "weighted avg": {
+            "precision": 0.5783167214944106,
+            "recall": 0.4458666666666667,
+            "f1-score": 0.47755832939649195,
+            "support": 3750.0
+          }
+        },
+        "roc_curve": null,
+        "pr_curve": null,
+        "feature_importance": {},
+        "per_class_metrics": {
+          "Botnet": {
+            "precision": 0.0825,
+            "recall": 1.0,
+            "f1_score": 0.1523,
+            "support": 179
+          },
+          "BruteForce": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "support": 265
+          },
+          "DoS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "support": 441
+          },
+          "Infiltration": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "support": 72
+          },
+          "Normal": {
+            "precision": 0.9455,
+            "recall": 0.6554,
+            "f1_score": 0.7742,
+            "support": 2278
+          },
+          "PortScan": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "support": 360
+          },
+          "WebAttack": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "support": 155
+          }
+        }
+      }
+    },
+    {
+      "name": "XGBoost IDS",
+      "algorithm": "XGBoost",
+      "model_filename": "xgboost_gradient_boosting_classifier.joblib",
+      "scaler_filename": "xgboost_gradient_boosting_classifier_preprocessor.joblib",
+      "feature_names": [
+        "dur",
+        "proto",
+        "service",
+        "spkts",
+        "dpkts",
+        "sbytes",
+        "dbytes",
+        "rate",
+        "sttl",
+        "dttl",
+        "sload",
+        "dload",
+        "sloss",
+        "dloss",
+        "sjit",
+        "djit",
+        "swin",
+        "dwin",
+        "tcprtt",
+        "synack",
+        "ackdat",
+        "smean",
+        "dmean",
+        "ct_srv_src",
+        "ct_state_ttl",
+        "ct_dst_ltm",
+        "ct_src_dport_ltm",
+        "ct_dst_sport_ltm",
+        "ct_dst_src_ltm"
+      ],
+      "target_names": [
+        "Botnet",
+        "BruteForce",
+        "DoS",
+        "Infiltration",
+        "Normal",
+        "PortScan",
+        "WebAttack"
+      ],
+      "hyperparameters": {
+        "n_estimators": 100,
+        "learning_rate": 0.1,
+        "max_depth": 6
+      },
+      "accuracy": 0.9989,
+      "precision": 0.999,
+      "recall": 0.9989,
+      "f1_score": 0.9989,
+      "false_positive_rate": 0.0018,
+      "detection_time_ms": 0.0068,
+      "training_duration_sec": 1.955,
+      "is_active": false,
+      "metrics": {
+        "confusion_matrix": [
+          [
+            179,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            265,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            441,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            72,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2274,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            360,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            155
+          ]
+        ],
+        "classification_report": {
+          "Botnet": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 179.0
+          },
+          "BruteForce": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 265.0
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 441.0
+          },
+          "Infiltration": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 72.0
+          },
+          "Normal": {
+            "precision": 1.0,
+            "recall": 0.9982440737489026,
+            "f1-score": 0.9991212653778558,
+            "support": 2278.0
+          },
+          "PortScan": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 360.0
+          },
+          "WebAttack": {
+            "precision": 0.9748427672955975,
+            "recall": 1.0,
+            "f1-score": 0.9872611464968153,
+            "support": 155.0
+          },
+          "accuracy": 0.9989333333333333,
+          "macro avg": {
+            "precision": 0.9964061096136568,
+            "recall": 0.9997491533927004,
+            "f1-score": 0.99805463026781,
+            "support": 3750.0
+          },
+          "weighted avg": {
+            "precision": 0.9989601677148847,
+            "recall": 0.9989333333333333,
+            "f1-score": 0.9989396587300698,
+            "support": 3750.0
+          }
+        },
+        "roc_curve": null,
+        "pr_curve": null,
+        "feature_importance": {
+          "swin": 0.2022,
+          "sloss": 0.1902,
+          "ct_state_ttl": 0.147,
+          "sload": 0.1105,
+          "ct_dst_sport_ltm": 0.0581,
+          "service": 0.0469,
+          "sjit": 0.0465,
+          "dmean": 0.0388,
+          "ackdat": 0.0318,
+          "dpkts": 0.0272,
+          "ct_dst_src_ltm": 0.0152,
+          "dbytes": 0.0138,
+          "dur": 0.0112,
+          "synack": 0.01,
+          "smean": 0.0097
+        },
+        "per_class_metrics": {
+          "Botnet": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 179
+          },
+          "BruteForce": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 265
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 441
+          },
+          "Infiltration": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 72
+          },
+          "Normal": {
+            "precision": 1.0,
+            "recall": 0.9982,
+            "f1_score": 0.9991,
+            "support": 2278
+          },
+          "PortScan": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "support": 360
+          },
+          "WebAttack": {
+            "precision": 0.9748,
+            "recall": 1.0,
+            "f1_score": 0.9873,
+            "support": 155
+          }
+        }
+      }
+    }
+  ],
+  "experiment_runs": [
+    {
+      "experiment_code": "EXP-01",
+      "title": "Dataset Preprocessing, Stratified Partitioning & Statistical Verification",
+      "description": null,
+      "dataset_name": "CIC/UNSW Campus Benchmark",
+      "algorithm": "Data Preprocessing Pipeline",
+      "parameters": {
+        "test_size": 0.25,
+        "stratified": true,
+        "scaling": "StandardScaler"
+      },
+      "results": {
+        "dataset_name": "CIC/UNSW Campus Benchmark",
+        "total_rows": 15000,
+        "feature_count": 31,
+        "missing_values_handled": 0,
+        "duplicate_rows_handled": 0,
+        "class_breakdown": {
+          "Normal": 9112,
+          "DoS": 1763,
+          "PortScan": 1440,
+          "BruteForce": 1062,
+          "Botnet": 716,
+          "WebAttack": 620,
+          "Infiltration": 287
+        },
+        "train_samples": 11250,
+        "test_samples": 3750
+      },
+      "execution_time_sec": 0.0,
+      "status": "COMPLETED"
+    },
+    {
+      "experiment_code": "EXP-02",
+      "title": "Random Forest Multi-Class Threat Detection & Verification",
+      "description": null,
+      "dataset_name": "CIC/UNSW Campus Benchmark",
+      "algorithm": "RandomForest",
+      "parameters": {
+        "n_estimators": 100,
+        "max_depth": 15
+      },
+      "results": {
+        "accuracy": 0.9984,
+        "precision": 0.9984,
+        "recall": 0.9984,
+        "f1_score": 0.9984,
+        "false_positive_rate": 0.0009,
+        "detection_time_ms": 0.0325,
+        "training_duration_sec": 1.373,
+        "feature_names": [
+          "dur",
+          "proto",
+          "service",
+          "spkts",
+          "dpkts",
+          "sbytes",
+          "dbytes",
+          "rate",
+          "sttl",
+          "dttl",
+          "sload",
+          "dload",
+          "sloss",
+          "dloss",
+          "sjit",
+          "djit",
+          "swin",
+          "dwin",
+          "tcprtt",
+          "synack",
+          "ackdat",
+          "smean",
+          "dmean",
+          "ct_srv_src",
+          "ct_state_ttl",
+          "ct_dst_ltm",
+          "ct_src_dport_ltm",
+          "ct_dst_sport_ltm",
+          "ct_dst_src_ltm"
+        ],
+        "target_names": [
+          "Botnet",
+          "BruteForce",
+          "DoS",
+          "Infiltration",
+          "Normal",
+          "PortScan",
+          "WebAttack"
+        ],
+        "model_path": "C:\\Users\\91990\\.gemini\\antigravity\\scratch\\intelligent-campus-security\\ml_models\\trained\\random_forest_classifier_(ids).joblib",
+        "preprocessor_path": "C:\\Users\\91990\\.gemini\\antigravity\\scratch\\intelligent-campus-security\\ml_models\\trained\\random_forest_classifier_(ids)_preprocessor.joblib",
+        "cm_image_path": "C:\\Users\\91990\\.gemini\\antigravity\\scratch\\intelligent-campus-security\\results\\confusion_matrices\\cm_random_forest_classifier_(ids).png"
+      },
+      "execution_time_sec": 1.373,
+      "status": "COMPLETED"
+    },
+    {
+      "experiment_code": "EXP-03",
+      "title": "Decision Tree Supervised Threat Classification",
+      "description": null,
+      "dataset_name": "CIC/UNSW Campus Benchmark",
+      "algorithm": "DecisionTree",
+      "parameters": {
+        "max_depth": 12,
+        "criterion": "gini"
+      },
+      "results": {
+        "accuracy": 0.9904,
+        "precision": 0.9903,
+        "recall": 0.9904,
+        "f1_score": 0.9903,
+        "false_positive_rate": 0.0066,
+        "detection_time_ms": 0.0005,
+        "training_duration_sec": 0.234,
+        "feature_names": [
+          "dur",
+          "proto",
+          "service",
+          "spkts",
+          "dpkts",
+          "sbytes",
+          "dbytes",
+          "rate",
+          "sttl",
+          "dttl",
+          "sload",
+          "dload",
+          "sloss",
+          "dloss",
+          "sjit",
+          "djit",
+          "swin",
+          "dwin",
+          "tcprtt",
+          "synack",
+          "ackdat",
+          "smean",
+          "dmean",
+          "ct_srv_src",
+          "ct_state_ttl",
+          "ct_dst_ltm",
+          "ct_src_dport_ltm",
+          "ct_dst_sport_ltm",
+          "ct_dst_src_ltm"
+        ],
+        "target_names": [
+          "Botnet",
+          "BruteForce",
+          "DoS",
+          "Infiltration",
+          "Normal",
+          "PortScan",
+          "WebAttack"
+        ],
+        "model_path": "C:\\Users\\91990\\.gemini\\antigravity\\scratch\\intelligent-campus-security\\ml_models\\trained\\decision_tree_classifier_(ids).joblib",
+        "preprocessor_path": "C:\\Users\\91990\\.gemini\\antigravity\\scratch\\intelligent-campus-security\\ml_models\\trained\\decision_tree_classifier_(ids)_preprocessor.joblib",
+        "cm_image_path": "C:\\Users\\91990\\.gemini\\antigravity\\scratch\\intelligent-campus-security\\results\\confusion_matrices\\cm_decision_tree_classifier_(ids).png"
+      },
+      "execution_time_sec": 0.234,
+      "status": "COMPLETED"
+    },
+    {
+      "experiment_code": "EXP-04",
+      "title": "Support Vector Machine (RBF Kernel) Boundary Optimization",
+      "description": null,
+      "dataset_name": "CIC/UNSW Campus Benchmark",
+      "algorithm": "SVM",
+      "parameters": {
+        "kernel": "rbf",
+        "C": 1.0
+      },
+      "results": {
+        "accuracy": 0.9955,
+        "precision": 0.9957,
+        "recall": 0.9955,
+        "f1_score": 0.9955,
+        "false_positive_rate": 0.0048,
+        "detection_time_ms": 0.1605,
+        "training_duration_sec": 2.019,
+        "feature_names": [
+          "dur",
+          "proto",
+          "service",
+          "spkts",
+          "dpkts",
+          "sbytes",
+          "dbytes",
+          "rate",
+          "sttl",
+          "dttl",
+          "sload",
+          "dload",
+          "sloss",
+          "dloss",
+          "sjit",
+          "djit",
+          "swin",
+          "dwin",
+          "tcprtt",
+          "synack",
+          "ackdat",
+          "smean",
+          "dmean",
+          "ct_srv_src",
+          "ct_state_ttl",
+          "ct_dst_ltm",
+          "ct_src_dport_ltm",
+          "ct_dst_sport_ltm",
+          "ct_dst_src_ltm"
+        ],
+        "target_names": [
+          "Botnet",
+          "BruteForce",
+          "DoS",
+          "Infiltration",
+          "Normal",
+          "PortScan",
+          "WebAttack"
+        ],
+        "model_path": "C:\\Users\\91990\\.gemini\\antigravity\\scratch\\intelligent-campus-security\\ml_models\\trained\\support_vector_machine_(ids).joblib",
+        "preprocessor_path": "C:\\Users\\91990\\.gemini\\antigravity\\scratch\\intelligent-campus-security\\ml_models\\trained\\support_vector_machine_(ids)_preprocessor.joblib",
+        "cm_image_path": "C:\\Users\\91990\\.gemini\\antigravity\\scratch\\intelligent-campus-security\\results\\confusion_matrices\\cm_support_vector_machine_(ids).png"
+      },
+      "execution_time_sec": 2.019,
+      "status": "COMPLETED"
+    },
+    {
+      "experiment_code": "EXP-05",
+      "title": "Isolation Forest Unsupervised Zero-Day Anomaly Detection",
+      "description": null,
+      "dataset_name": "CIC/UNSW Campus Benchmark",
+      "algorithm": "IsolationForest",
+      "parameters": {
+        "contamination": 0.35
+      },
+      "results": {
+        "accuracy": 0.4459,
+        "precision": 0.5783,
+        "recall": 0.4459,
+        "f1_score": 0.4776,
+        "false_positive_rate": 0.3446,
+        "detection_time_ms": 0.0259,
+        "training_duration_sec": 0.857,
+        "feature_names": [
+          "dur",
+          "proto",
+          "service",
+          "spkts",
+          "dpkts",
+          "sbytes",
+          "dbytes",
+          "rate",
+          "sttl",
+          "dttl",
+          "sload",
+          "dload",
+          "sloss",
+          "dloss",
+          "sjit",
+          "djit",
+          "swin",
+          "dwin",
+          "tcprtt",
+          "synack",
+          "ackdat",
+          "smean",
+          "dmean",
+          "ct_srv_src",
+          "ct_state_ttl",
+          "ct_dst_ltm",
+          "ct_src_dport_ltm",
+          "ct_dst_sport_ltm",
+          "ct_dst_src_ltm"
+        ],
+        "target_names": [
+          "Botnet",
+          "BruteForce",
+          "DoS",
+          "Infiltration",
+          "Normal",
+          "PortScan",
+          "WebAttack"
+        ],
+        "model_path": "C:\\Users\\91990\\.gemini\\antigravity\\scratch\\intelligent-campus-security\\ml_models\\trained\\isolation_forest_anomaly_detector.joblib",
+        "preprocessor_path": "C:\\Users\\91990\\.gemini\\antigravity\\scratch\\intelligent-campus-security\\ml_models\\trained\\isolation_forest_anomaly_detector_preprocessor.joblib",
+        "cm_image_path": "C:\\Users\\91990\\.gemini\\antigravity\\scratch\\intelligent-campus-security\\results\\confusion_matrices\\cm_isolation_forest_anomaly_detector.png"
+      },
+      "execution_time_sec": 0.857,
+      "status": "COMPLETED"
+    },
+    {
+      "experiment_code": "EXP-06",
+      "title": "Comparative Machine Learning Algorithm Benchmark & Selection",
+      "description": null,
+      "dataset_name": "CIC/UNSW Campus Benchmark",
+      "algorithm": "Multi-Algorithm Comparison",
+      "parameters": {
+        "algorithms": [
+          "Random Forest",
+          "Decision Tree",
+          "SVM",
+          "Isolation Forest",
+          "XGBoost"
+        ]
+      },
+      "results": {
+        "comparison": [
+          {
+            "algorithm": "XGBoost",
+            "accuracy": 0.9989,
+            "precision": 0.999,
+            "recall": 0.9989,
+            "f1_score": 0.9989,
+            "false_positive_rate": 0.0018,
+            "detection_time_ms": 0.0068,
+            "rank_score": 0.9987
+          },
+          {
+            "algorithm": "Random Forest",
+            "accuracy": 0.9984,
+            "precision": 0.9984,
+            "recall": 0.9984,
+            "f1_score": 0.9984,
+            "false_positive_rate": 0.0009,
+            "detection_time_ms": 0.0325,
+            "rank_score": 0.9986
+          },
+          {
+            "algorithm": "SVM",
+            "accuracy": 0.9955,
+            "precision": 0.9957,
+            "recall": 0.9955,
+            "f1_score": 0.9955,
+            "false_positive_rate": 0.0048,
+            "detection_time_ms": 0.1605,
+            "rank_score": 0.9954
+          },
+          {
+            "algorithm": "Decision Tree",
+            "accuracy": 0.9904,
+            "precision": 0.9903,
+            "recall": 0.9904,
+            "f1_score": 0.9903,
+            "false_positive_rate": 0.0066,
+            "detection_time_ms": 0.0005,
+            "rank_score": 0.9912
+          },
+          {
+            "algorithm": "Isolation Forest",
+            "accuracy": 0.4459,
+            "precision": 0.5783,
+            "recall": 0.4459,
+            "f1_score": 0.4776,
+            "false_positive_rate": 0.3446,
+            "detection_time_ms": 0.0259,
+            "rank_score": 0.5246
+          }
+        ],
+        "selected_best": "XGBoost"
+      },
+      "execution_time_sec": 1.5,
+      "status": "COMPLETED"
+    },
+    {
+      "experiment_code": "EXP-07",
+      "title": "SHAP and LIME Explainability & Decision Transparency",
+      "description": null,
+      "dataset_name": "CIC/UNSW Campus Benchmark",
+      "algorithm": "SHAP TreeExplainer & LIME Tabular",
+      "parameters": {
+        "explainers": [
+          "SHAP",
+          "LIME"
+        ]
+      },
+      "results": {
+        "target_class": "DoS",
+        "shap_summary": "Activity classified as 'DoS' with 98.0% confidence. The decision is primarily driven by abnormal telemetry in: ct_dst_ltm (+0.09), ct_srv_src (+0.089), spkts (+0.074), dbytes (+0.071). These values deviate significantly from benign campus network traffic baselines.",
+        "top_shap_features": [
+          "ct_dst_ltm",
+          "ct_srv_src",
+          "spkts",
+          "dbytes",
+          "sloss"
+        ],
+        "lime_rules_count": 6,
+        "lime_summary": "LIME local surrogate linear model determined that prediction 'DoS' is governed by the following localized boundary constraints: spkts > 0.49 (impact: 0.088); sloss > 0.74 (impact: 0.079); swin <= -0.72 (impact: 0.055)."
+      },
+      "execution_time_sec": 2.2,
+      "status": "COMPLETED"
+    },
+    {
+      "experiment_code": "EXP-08",
+      "title": "Credential Brute-Force & Suspicious Authentication Detection",
+      "description": null,
+      "dataset_name": "Campus Auth Logs",
+      "algorithm": "UBA Threshold & Rule Correlation",
+      "parameters": {
+        "simulated_failures": 5,
+        "username": "student_user"
+      },
+      "results": {
+        "attempts": [
+          {
+            "username": "student_user",
+            "ip_address": "198.51.100.100",
+            "is_success": false,
+            "is_suspicious": false,
+            "risk_score": 25.0,
+            "anomaly_reason": "Single failed authentication attempt"
+          },
+          {
+            "username": "student_user",
+            "ip_address": "198.51.100.101",
+            "is_success": false,
+            "is_suspicious": false,
+            "risk_score": 25.0,
+            "anomaly_reason": "Single failed authentication attempt"
+          },
+          {
+            "username": "student_user",
+            "ip_address": "198.51.100.102",
+            "is_success": false,
+            "is_suspicious": false,
+            "risk_score": 25.0,
+            "anomaly_reason": "Single failed authentication attempt"
+          },
+          {
+            "username": "student_user",
+            "ip_address": "198.51.100.103",
+            "is_success": false,
+            "is_suspicious": true,
+            "risk_score": 65.0,
+            "anomaly_reason": "Multiple consecutive authentication failures (4 failures)"
+          },
+          {
+            "username": "student_user",
+            "ip_address": "198.51.100.104",
+            "is_success": false,
+            "is_suspicious": true,
+            "risk_score": 65.0,
+            "anomaly_reason": "Multiple consecutive authentication failures (5 failures)"
+          }
+        ],
+        "alert_triggered": true,
+        "risk_level": "HIGH"
+      },
+      "execution_time_sec": 0.4,
+      "status": "COMPLETED"
+    },
+    {
+      "experiment_code": "EXP-09",
+      "title": "User Behaviour Profiling & Off-Hours Geo-Anomaly Detection",
+      "description": null,
+      "dataset_name": "Campus Auth Logs",
+      "algorithm": "Behavioral Baseline Deviation",
+      "parameters": {
+        "username": "faculty_user"
+      },
+      "results": {
+        "username": "faculty_user",
+        "ip_address": "203.0.113.89",
+        "is_success": true,
+        "is_suspicious": false,
+        "risk_score": 0.0,
+        "anomaly_reason": "Normal authentication activity within expected behavioral baseline"
+      },
+      "execution_time_sec": 0.2,
+      "status": "COMPLETED"
+    },
+    {
+      "experiment_code": "EXP-10",
+      "title": "End-to-End Pipeline Validation & Comprehensive PDF Research Report Compilation",
+      "description": null,
+      "dataset_name": "CIC/UNSW Campus Benchmark",
+      "algorithm": "Full IDS + Risk Engine + Report Generation",
+      "parameters": {
+        "pipeline_stages": [
+          "Ingest",
+          "Preprocess",
+          "Predict",
+          "Risk",
+          "Alert",
+          "Report"
+        ]
+      },
+      "results": {
+        "ingested_threats": [
+          {
+            "scenario": "SYN Flood",
+            "predicted": "DoS",
+            "severity": "CRITICAL",
+            "risk_score": 85.0,
+            "alert_code": "ALT-20261115-62D9C2"
+          },
+          {
+            "scenario": "Port Scan",
+            "predicted": "PortScan",
+            "severity": "HIGH",
+            "risk_score": 67.5,
+            "alert_code": "ALT-20261115-725276"
+          },
+          {
+            "scenario": "Web Attack (SQLi)",
+            "predicted": "WebAttack",
+            "severity": "MEDIUM",
+            "risk_score": 53.31,
+            "alert_code": "ALT-20261115-FC9ECB"
+          }
+        ],
+        "pdf_report_path": "C:\\Users\\91990\\.gemini\\antigravity\\scratch\\intelligent-campus-security\\results\\reports\\Research_Report_EXP-FINAL-BENCHMARK_20261115_115429.pdf"
+      },
+      "execution_time_sec": 3.5,
+      "status": "COMPLETED"
+    }
+  ]
+}
