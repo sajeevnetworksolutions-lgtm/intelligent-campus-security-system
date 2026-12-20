@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import api from '../services/api';
 import {
   ShieldAlert, Activity, Cpu, Users, Bell, FileText, Database,
   Sliders, BarChart2, HelpCircle, Terminal, LogOut, CheckCircle2,
@@ -11,6 +12,19 @@ export const DashboardLayout: React.FC = () => {
   const { user, logout, isAdmin } = useAuth();
   const navigate = useNavigate();
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [activeModelLabel, setActiveModelLabel] = useState('Loading...');
+
+  useEffect(() => {
+    api.get('/analytics/overview')
+      .then((res) => {
+        const name = res.data?.active_model_name || 'N/A';
+        const acc = typeof res.data?.model_detection_accuracy === 'number'
+          ? `${(res.data.model_detection_accuracy * 100).toFixed(2)}%`
+          : '';
+        setActiveModelLabel(acc ? `${name} (${acc})` : name);
+      })
+      .catch(() => setActiveModelLabel('Unavailable'));
+  }, []);
 
   const navItems = [
     { label: 'SOC Overview', path: '/', icon: Activity },
@@ -103,7 +117,7 @@ export const DashboardLayout: React.FC = () => {
 
             <div className="hidden md:flex items-center space-x-2 text-xs text-slate-400 font-mono">
               <span className="bg-slate-800 px-2 py-0.5 rounded border border-slate-700 text-slate-300">
-                ACTIVE MODEL: XGBoost IDS (99.89%)
+                ACTIVE MODEL: {activeModelLabel}
               </span>
             </div>
           </div>

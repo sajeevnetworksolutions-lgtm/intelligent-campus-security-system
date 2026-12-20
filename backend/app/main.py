@@ -5,6 +5,7 @@ os.makedirs(os.environ["MPLCONFIGDIR"], exist_ok=True)
 
 import json
 from datetime import datetime, timezone, timedelta
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -31,6 +32,11 @@ from app.api.routes.reports import router as reports_router
 from app.api.routes.audit import router as audit_router
 from app.api.routes.ws import router as ws_router
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    startup_db_seed()
+    yield
+
 app = FastAPI(
     title=settings.PROJECT_NAME,
     description=(
@@ -41,7 +47,8 @@ app = FastAPI(
     ),
     version="1.0.0",
     docs_url="/docs",
-    redoc_url="/redoc"
+    redoc_url="/redoc",
+    lifespan=lifespan
 )
 
 # CORS Middleware
