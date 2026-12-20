@@ -41,3 +41,15 @@ Previously, Test 7 sent an incomplete 18-field sample (omitting 11 of the 29 req
 - **Test 7:** `[PASS]` — `DoS` detected, `Severity: CRITICAL`, `Risk: 90.0`
 - **Test 8:** `[PASS]` — SHAP attributions generated (`'DoS'` with `100.0%` confidence)
 - **Overall:** **`scripts/verify_backend.py` 10 / 10 PASS**, **`pytest backend/tests/test_api.py -v` 9 / 9 PASS**
+
+---
+
+## 4. Live Network Capture Investigation (Verified)
+
+| Check | Result |
+|---|---|
+| Raw capture code in `backend/app/` (`scapy`, `pyshark`, `pcap`, `sniff`, `SOCK_RAW`, `npcap`) | **None present** (intentional — project scope prohibits unrestricted packet interception) |
+| Python packet-capture libraries (`scapy`, `pyshark`, `pcapy`, `dpkt`) | **NOT INSTALLED** |
+| Windows Npcap driver (`System32\Npcap`, `Program Files\Npcap`) | **NOT INSTALLED** (`False`, `False`) |
+| Supported live-ready ingestion path | Structured 29-feature flow records via `POST /api/detection/analyze`, `POST /api/detection/analyze-batch` (CSV), and controlled simulation `POST /api/simulation/trigger/{scenario_code}` (`is_simulation=True`) |
+| Status | **NOT TESTED / Out of scope** (requires Npcap + Windows Admin privileges + authorized campus SPAN/flow mirror) |

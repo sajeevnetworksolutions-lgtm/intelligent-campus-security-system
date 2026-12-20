@@ -50,7 +50,7 @@ Every automated check that can execute without Windows Administrator elevation h
 
 - **Authorized mutating write calls inside the RBAC matrix** (`SKIPPED_MUT` for allowed roles on `POST`/`PUT`/`DELETE` endpoints) to avoid modifying/deleting live database records; unauthorized write attempts were verified (`403`). Core `POST /api/incidents`, `POST /api/incidents/{id}/notes`, `POST /api/detection/analyze`, and `POST /api/alerts/{id}/create-incident` **were** separately tested in `verify_backend.py` and `pytest`.
 - **Docker fresh-volume seeding & container-restart persistence** (blocked by Docker Desktop daemon).
-- **Live campus packet capture** (project uses benchmark flow datasets & safe simulation mode, not promiscuous packet sniffing).
+- **Live campus packet capture:** **NOT IMPLEMENTED / NOT TESTED** — verified no `scapy`/`pyshark`/`SOCK_RAW` code in `backend/app/`, no capture Python packages installed, and Npcap is **not installed** on Windows (`System32\Npcap = False`, `Program Files\Npcap = False`). Flow-level inference operates via `POST /api/detection/analyze`, CSV batch `POST /api/detection/analyze-batch`, and controlled simulation (`is_simulation=True`). Full live capture requires Npcap, Windows Admin privileges, and an authorized network flow/SPAN tap.
 
 ---
 

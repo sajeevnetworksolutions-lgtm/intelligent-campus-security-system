@@ -14,9 +14,9 @@
 |---|---|---|
 | Docker CLI | `docker --version` | `Docker version 29.6.1, build 8900f1d` |
 | Docker Compose | `docker compose version` | `Docker Compose version v5.2.0` |
-| Windows Service | `Get-Service "*docker*"` | `com.docker.service` — **Status: `Stopped`**, StartType: `Manual` |
+| Windows Service (latest recheck) | `Get-Service com.docker.service` | **Status: `Stopped`**, StartType: `Manual` |
 | WSL2 Status | `wsl -l -v` | `docker-desktop` (**`Stopped`**, v2), `kali-linux` (`Stopped`, v2) |
-| Daemon Check | `docker info --format "{{.ServerVersion}}"` | `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.` |
+| Daemon Check (latest recheck) | `docker info --format "{{.ServerVersion}}"` | `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.` |
 | Safe Service Recovery | `Start-Service com.docker.service` | **`ServiceCommandException`: `Cannot open com.docker.service service on computer '.'`** (requires Admin / UAC elevation) |
 | Compose Config (Updated) | `docker compose config` | **PASS** — `backend` published **`8001:8000`**, `frontend` published **`5173:80`**, `backend_data:/app/data`, `/health` check |
 
